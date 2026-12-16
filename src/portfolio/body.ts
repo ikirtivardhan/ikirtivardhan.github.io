@@ -129,7 +129,7 @@ export const editorialBody = `
                   Vanic · Classical Indic Computational Philology Platform
                 </h3>
                 <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                  Founder &amp; Lead Architect · Sept. 2025 – Present
+                  Founder &amp; Lead Architect · Jan. 2026 – Present
                 </p>
               </div>
               <div class="flex items-center gap-3 text-xs font-mono shrink-0 pt-0.5">
@@ -201,7 +201,7 @@ export const editorialBody = `
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte LLP · Full-Stack Developer
+              Deloitte LLP · Developer I
             </h3>
             <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>

@@ -205,7 +205,7 @@ var editorialBody = `
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte LLP · Full-Stack Developer
+              Deloitte LLP · Developer I
             </h3>
             <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>

@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanic — Research Layer Master Specification (v1.0)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: CALM WARM-IVORY EDITORIAL LIGHT THEME + CLEAN DARK MODE
+       100% Offline, Zero External Dependencies, Pure HTML/CSS/Vanilla JS
+       ========================================================================= */
+    :root {
+      --bg: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --bg-hover: #EAE4D9;
+      --ink: #1E2430;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      --border: #E5DFD5;
+      --border-strong: #CBD5E1;
+
+      --blue: #2554B8;
+      --blue-hover: #1D4396;
+      --blue-soft: #EEF3FC;
+      --blue-border: #C4D4F6;
+
+      --green: #1B7455;
+      --green-soft: #ECF8F3;
+      --green-border: #B3E2D1;
+
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --purple: #6D28D9;
+      --purple-soft: #F5F3FF;
+      --purple-border: #DDD6FE;
+
+      --rose: #BE123C;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --shadow-xs: 0 1px 2px rgba(30, 36, 48, 0.05);
+      --shadow-sm: 0 3px 10px rgba(30, 36, 48, 0.06);
+      --shadow-md: 0 10px 26px rgba(30, 36, 48, 0.09);
+      --shadow-pop: 0 20px 44px rgba(30, 36, 48, 0.18);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111622;
+      --bg-card: #1A2233;
+      --bg-subtle: #232D42;
+      --bg-hover: #2E3A54;
+      --ink: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --border: #2F3B52;
+      --border-strong: #475569;
+
+      --blue: #6C96F5;
+      --blue-hover: #5380EC;
+      --blue-soft: rgba(108, 150, 245, 0.15);
+      --blue-border: rgba(108, 150, 245, 0.35);
+
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --green-border: rgba(74, 222, 128, 0.32);
+
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.32);
+
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --purple-border: rgba(192, 132, 252, 0.34);
+
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --rose-border: rgba(251, 113, 133, 0.34);
+
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --teal-border: rgba(45, 212, 191, 0.32);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --shadow-pop: 0 22px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h4 {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    p { margin: 0; color: var(--ink-secondary); }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+      color: var(--blue);
+      word-break: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    main {
+      padding: 30px 0 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+
+    section { scroll-margin-top: 96px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+
+    .section-title { font-size: clamp(1.42rem, 2.6vw, 1.96rem); font-weight: 700; }
+    .section-desc { margin-top: 7px; max-width: 820px; font-size: 0.94rem; color: var(--ink-secondary); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subcard {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    @media (min-width: 800px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    @media (min-width: 860px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-secondary); border-color: var(--border); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      min-height: 36px;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--blue); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #FFFFFF; }
+    .btn-purple { background: var(--purple); border-color: var(--purple); color: #FFFFFF; }
+    .btn-purple:hover { filter: brightness(0.92); color: #FFFFFF; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .btn-green:hover { filter: brightness(0.92); color: #FFFFFF; }
+    .btn-danger { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
+    .btn-danger:hover { border-color: var(--rose); }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; min-height: 33px; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-btn {
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      min-height: 34px;
+      transition: all 140ms ease;
+    }
+    .pill-btn:hover { border-color: var(--blue); color: var(--ink); }
+    .pill-btn.active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; box-shadow: var(--shadow-xs); }
+
+    /* Sticky Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 130;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 64px;
+      padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 1.03rem; color: var(--ink); }
+    .desktop-nav { display: none; align-items: center; gap: 2px; }
+    .desktop-nav a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 6px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .desktop-nav a:hover { background: var(--bg-subtle); color: var(--blue); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .mobile-nav-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 20px 9px;
+      border-top: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .mobile-nav-strip::-webkit-scrollbar { display: none; }
+    .mobile-nav-strip a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @media (min-width: 1180px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav-strip { display: none; }
+    }
+
+    /* Inline "i" Tooltips & Viewport-Safe Popover */
+    .term-wrap { display: inline; }
+    .term-label { border-bottom: 1px dashed color-mix(in srgb, var(--blue) 55%, transparent); font-weight: 600; }
+    .info-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-left: 4px;
+      margin-right: 1px;
+      vertical-align: middle;
+      transform: translateY(-1px);
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 1;
+      padding: 0;
+      transition: transform 130ms ease, background 130ms ease, box-shadow 130ms ease;
+    }
+    .info-trigger:hover, .info-trigger:focus-visible, .info-trigger[aria-expanded="true"] {
+      background: var(--blue-hover);
+      transform: translateY(-1px) scale(1.12);
+      box-shadow: 0 0 0 4px var(--blue-soft);
+      outline: none;
+    }
+    .info-popover {
+      position: fixed;
+      z-index: 960;
+      width: min(375px, calc(100vw - 24px));
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-pop);
+      padding: 16px 18px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .info-popover.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pop-title { font-family: var(--font-serif); font-size: 1.01rem; font-weight: 700; color: var(--ink); }
+    .pop-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pop-close:hover { background: var(--bg-hover); color: var(--ink); }
+    .pop-block { margin-top: 9px; }
+    .pop-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .pop-text { font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.5; }
+    .pop-analogy {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      padding: 8px 11px;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+    .pop-why {
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      padding: 8px 11px;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    /* Slide-Over Glossary Drawer & Non-Blocking Modals */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 820;
+      background: rgba(17, 22, 34, 0.52);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .glossary-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 860;
+      width: min(520px, 100vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glossary-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 18px 20px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .glossary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 910;
+      background: rgba(17, 22, 34, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-panel {
+      width: min(900px, 100%);
+      max-height: 90vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-panel-sm {
+      width: min(460px, 100%);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-subtle);
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .md-textarea {
+      width: 100%;
+      min-height: 360px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.54;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    /* Section 0 Hero & Platform Dependency Cards */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 3.8vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--teal));
+    }
+    .hero-title { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin-top: 8px; }
+
+    .dep-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dep-card.d-ready { border-left-color: var(--green); }
+    .dep-card.d-active { border-left-color: var(--blue); }
+
+    .honesty-callout {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      border-left: 4px solid var(--rose);
+      border-radius: 13px;
+      padding: 14px 17px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    /* Section 1 Research Track Cards */
+    .track-list { display: flex; flex-direction: column; gap: 18px; }
+    .track-card { overflow: hidden; border-left: 5px solid var(--blue); }
+    .track-card.t-immediate { border-left-color: var(--green); }
+    .track-card.t-near { border-left-color: var(--blue); }
+    .track-card.t-core { border-left-color: var(--amber); }
+    .track-card.t-proposed { border-left-color: var(--purple); }
+
+    .track-head {
+      padding: 18px 22px;
+      background: var(--bg-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .track-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 700; color: var(--ink); margin-top: 6px; }
+    .track-body {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-subtle) 42%, var(--bg-card));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .track-body.collapsed { display: none; }
+
+    .rq-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .pane {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pane-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .clean-list {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+    .gate-banner {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .threat-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .scrutiny-box {
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      border-left: 4px solid var(--purple);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    /* Section 2 Prior-Art Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); box-shadow: var(--shadow-sm); }
+    table.data-table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.85rem; }
+    table.data-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    table.data-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-secondary); }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Section 3 Guardrail Simulator */
+    .sim-shell { padding: clamp(18px, 3vw, 26px); display: flex; flex-direction: column; gap: 18px; }
+    .sim-steps-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 780px) { .sim-steps-row { grid-template-columns: repeat(5, 1fr); } }
+    .sim-node {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .sim-node:hover { border-color: var(--blue); }
+    .sim-node.active-blue { border-color: var(--blue); background: var(--blue-soft); }
+    .sim-node.active-amber { border-color: var(--amber); background: var(--amber-soft); }
+    .sim-node.active-rose { border-color: var(--rose); background: var(--rose-soft); }
+    .sim-node.bypassed { border-style: dashed; opacity: 0.5; }
+    .sim-main-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .sim-main-grid { grid-template-columns: 5fr 7fr; } }
+    .token-viz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tok-chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+    }
+    .tok-chip.clean { border-color: var(--green-border); background: var(--green-soft); color: var(--green); }
+    .tok-chip.seam { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .tok-chip.broken { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .candidate-item { padding: 11px 13px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--border); }
+    .candidate-item.blocked { opacity: 0.56; }
+    .candidate-item.winner-good { border-color: var(--green); background: var(--green-soft); }
+    .candidate-item.winner-amber { border-color: var(--amber); background: var(--amber-soft); }
+    .candidate-item.winner-bad { border-color: var(--rose); background: var(--rose-soft); }
+    .bar-row { display: grid; grid-template-columns: 62px 1fr 48px; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--font-mono); font-size: 0.74rem; }
+    .mini-track { height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; transition: width 320ms ease; }
+
+    /* Section 4 Evidence Locker & Compilers */
+    .locker-panel { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+    .locker-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .locker-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .locker-grid { grid-template-columns: repeat(3, 1fr); } }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label { font-size: 0.77rem; font-weight: 700; color: var(--ink-secondary); }
+    .compiled-card { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .compiled-head { padding: 12px 16px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .compiled-ta {
+      width: 100%;
+      min-height: 315px;
+      padding: 14px 16px;
+      border: none;
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* Section 5 Logbook */
+    .log-entry { padding: 14px 17px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg-subtle); display: flex; flex-direction: column; gap: 6px; }
+    .log-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 760px) { .log-form-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+
+    /* Toast Stack & Footer */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: min(370px, calc(100vw - 32px));
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #1E2430;
+      box-shadow: var(--shadow-md);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .toast.success { background: #1B7455; }
+    .toast.warn { background: #B45309; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 24px 0 38px; font-size: 0.83rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #1E2430 !important; }
+      .card, .subcard, .track-card, .pane { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+      .track-body.collapsed { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Non-Blocking Toast Notification Stack -->
+  <div id="toast-stack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <!-- Viewport-Safe Inline "i" Popover -->
+  <div id="info-popover" class="info-popover no-print" role="dialog" aria-modal="false" aria-hidden="true">
+    <div class="pop-head">
+      <div>
+        <div id="pop-cat-wrap" style="margin-bottom: 5px;"></div>
+        <div id="pop-title" class="pop-title"></div>
+      </div>
+      <button id="pop-close-btn" type="button" class="pop-close" aria-label="Close explanation">&times;</button>
+    </div>
+    <div class="pop-block">
+      <div class="pop-label">1. Plain-English Meaning</div>
+      <div id="pop-meaning" class="pop-text"></div>
+    </div>
+    <div class="pop-block">
+      <div class="pop-label">2. Everyday Analogy</div>
+      <div id="pop-analogy" class="pop-analogy"></div>
+    </div>
+    <div class="pop-block">
+      <div class="pop-label">3. Role in Vanic Research Layer</div>
+      <div id="pop-why" class="pop-why"></div>
+    </div>
+  </div>
+
+  <!-- Searchable 24-Term Glossary Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop no-print" aria-hidden="true"></div>
+  <aside id="glossary-drawer" class="glossary-drawer no-print" role="dialog" aria-label="Vanic Research Glossary" aria-hidden="true">
+    <div class="drawer-header">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div>
+          <h3 style="font-size: 1.12rem;">Vanic Research Glossary (24 Terms)</h3>
+          <p style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px;">Hover or tap any blue "i" icon inline, or filter all 24 terms below.</p>
+        </div>
+        <button id="glossary-close-btn" type="button" class="pop-close" aria-label="Close glossary">&times;</button>
+      </div>
+      <input id="glossary-search" type="search" class="form-input" placeholder="Search (e.g., Orthographic Words, Overlap Audit, Vidyut, Recall Ceiling)..." autocomplete="off" />
+      <div id="glossary-cat-filters" class="pill-group">
+        <button type="button" class="pill-btn active" data-gcat="All">All (24)</button>
+        <button type="button" class="pill-btn" data-gcat="Data & Audit">Data &amp; Audit</button>
+        <button type="button" class="pill-btn" data-gcat="Sanskrit & NLP">Sanskrit &amp; NLP</button>
+        <button type="button" class="pill-btn" data-gcat="Evaluation">Evaluation</button>
+        <button type="button" class="pill-btn" data-gcat="Prior Art">Prior Art</button>
+      </div>
+    </div>
+    <div id="glossary-list" class="drawer-body"></div>
+  </aside>
+
+  <!-- Shareable Master Markdown (.md) Modal -->
+  <div id="md-modal" class="modal-overlay no-print" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size: 1.12rem;">Shareable Master Markdown (<code>vanic-research-layer-master.md</code>)</h3>
+          <p style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px;">Live-compiled Markdown containing dependencies, honesty contract, Evidence Locker, all 6 tracks, 7-system prior art, and logbook.</p>
+        </div>
+        <button id="md-modal-close" type="button" class="pop-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="md-modal-ta" class="md-textarea" readonly aria-label="Master Markdown Document"></textarea>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;">
+          <button id="md-modal-copy" type="button" class="btn btn-primary btn-sm">Copy Full .md</button>
+          <button id="md-modal-download" type="button" class="btn btn-purple btn-sm">Download vanic-research-layer-master.md</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Reset Locker Confirmation Modal (Zero confirm() calls) -->
+  <div id="reset-locker-modal" class="modal-overlay no-print" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-head">
+        <h3 style="font-size: 1.06rem;">Reset Evidence Locker to Pending?</h3>
+        <button id="reset-modal-close" type="button" class="pop-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.87rem;">This restores all 12 Evidence Locker fields to honest <code>Pending</code> / <code>In Progress</code> / <code>0</code> defaults in local storage and recompiles both Markdown outputs immediately. Your Research Logbook entries will stay intact.</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button id="reset-modal-cancel" type="button" class="btn btn-sm">Cancel</button>
+          <button id="reset-modal-confirm" type="button" class="btn btn-danger btn-sm">Yes, Reset to Pending</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY TOP BAR
+       ========================================================================= -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark">VR</div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
+            <span class="brand-name">Vanic &middot; Research Layer Master Document</span>
+            <span class="badge badge-purple" style="font-size: 0.68rem; padding: 2px 8px;">v1.0 &middot; Dec 8, 2026</span>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Research Layer Navigation">
+          <a href="#foundation">Sync &amp; Rules</a>
+          <a href="#tracks">6 Research Tracks</a>
+          <a href="#prior-art">Prior Art</a>
+          <a href="#simulator">Guardrail Sim</a>
+          <a href="#locker">Evidence &amp; .md</a>
+          <a href="#logbook">Logbook</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="open-glossary-btn" type="button" class="btn btn-sm">Glossary (24)</button>
+          <button id="open-md-modal-btn" type="button" class="btn btn-purple btn-sm">Share / Export .md</button>
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm"><span id="theme-label">Dark Mode</span></button>
+          <button id="export-json-btn" type="button" class="btn btn-primary btn-sm">Backup JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip">
+      <a href="#foundation">Sync &amp; Rules</a>
+      <a href="#tracks">6 Research Tracks</a>
+      <a href="#prior-art">Prior Art</a>
+      <a href="#simulator">Guardrail Sim</a>
+      <a href="#locker">Evidence &amp; .md</a>
+      <a href="#logbook">Logbook</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =========================================================================
+         SECTION 0: FOUNDATION SYNC, PLATFORM DEPENDENCIES & HONESTY CONTRACT
+         ========================================================================= -->
+    <section id="foundation">
+      <div class="card hero-card">
+        <div class="hero-stripe"></div>
+
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+            <span class="badge badge-purple">Vanic Research Layer &middot; Master Specification</span>
+            <span class="badge badge-amber">Manifest-First Dependency Gate</span>
+            <span class="badge badge-green">100% Offline HTML + Live .md Export</span>
+          </div>
+          <h1 class="hero-title">Vanic &mdash; Research Layer Master Specification (v1.0)</h1>
+          <p style="margin-top: 10px; max-width: 900px; font-size: 0.96rem;">
+            This document defines the scientific agenda, experimental protocols, prior-art boundaries, and mandatory evidence gates for the <strong>Vanic Research Layer</strong>. Every track cleanly separates <strong>what runs within hours after today's Manifest finishes</strong> from <strong>near-term empirical benchmarks</strong> and <strong>proposed graduate research</strong>—with zero pre-filled fake completions and one-click export to clean Markdown (<code>.md</code>) for Claude, faculty reviewers, or collaborators.
+          </p>
+        </div>
+
+        <!-- 6 Live Platform Dependency Cards (Dec 8, 2026) -->
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); margin-bottom: 10px;">
+            Current Platform State &amp; Dependencies (Locked Dec 8, 2026)
+          </div>
+          <div class="grid-3">
+            <div class="dep-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">1. Strict-Format Manifest (Foundation)</strong>
+                <span class="badge badge-amber" style="font-size: 0.66rem; padding: 2px 7px;">Finishing Today</span>
+              </div>
+              <p style="font-size: 0.82rem;">Single-format manifest application being wrapped up today with the team. Every downstream count, hash, and dataset release waits on this foundation gate.</p>
+            </div>
+
+            <div class="dep-card d-ready">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">2. Track 0: Canonical Corpus Audit</strong>
+                <span class="badge badge-green" style="font-size: 0.66rem; padding: 2px 7px;">Hours Post-Manifest</span>
+              </div>
+              <p style="font-size: 0.82rem;">Lives inside the Research Layer. Wraps within hours post-manifest so verified deduplicated numbers enter the Statement of Purpose cleanly.</p>
+            </div>
+
+            <div class="dep-card d-active">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">3. Dictionary &amp; Transliteration</strong>
+                <span class="badge badge-blue" style="font-size: 0.66rem; padding: 2px 7px;">Building on Lovable</span>
+              </div>
+              <p style="font-size: 0.82rem;">Actively being built and updated on Lovable; Track 1 latency, memory, and stemmer benchmarks run once this dictionary build stabilizes.</p>
+            </div>
+
+            <div class="dep-card d-active">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">4. Web Architecture (Evolving)</strong>
+                <span class="badge badge-blue" style="font-size: 0.66rem; padding: 2px 7px;">Architecture Updated</span>
+              </div>
+              <p style="font-size: 0.82rem;">Changes made from the earlier purely static/zero-server setup; all research protocols bind to <span class="term-wrap"><span class="term-label">Immutable Machine IDs</span><button type="button" class="info-trigger" data-term="immutable_ids" aria-label="Explain Immutable Machine IDs">i</button></span> (<code>bg-1-1</code>) and SHA-256 hashes rather than hosting topology.</p>
+            </div>
+
+            <div class="dep-card d-active">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">5. Vanic Studio (<code>/studio</code>) &amp; Multi-Lineage Reader</strong>
+                <span class="badge badge-blue" style="font-size: 0.66rem; padding: 2px 7px;">Lovable Edits Active</span>
+              </div>
+              <p style="font-size: 0.82rem;">Active edits underway via Lovable; Track 3 blind two-JSON Adjudication Mode plugs cleanly into the updated schema.</p>
+            </div>
+
+            <div class="dep-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <strong style="font-size: 0.88rem;">6. Curated Library Editions</strong>
+                <span class="badge badge-amber" style="font-size: 0.66rem; padding: 2px 7px;">Subject to Manifest</span>
+              </div>
+              <p style="font-size: 0.82rem;">Final curated book, verse, and orthographic word totals remain subject to change with the final strict-format Manifest—no stale counts carried forward.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rose-Bordered Scientific Honesty & Non-Fabrication Rules Callout -->
+        <div class="honesty-callout">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span class="badge badge-rose">Scientific Honesty &amp; Non-Fabrication Rules</span>
+            <strong>Enforced Automatically Across Every Track and Live Markdown Export</strong>
+          </div>
+          <ul style="margin: 4px 0 0; padding-left: 19px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+            <li><strong>No Pre-Filled Fake Completions:</strong> The Evidence Locker defaults strictly to <code>Pending</code> / <code>In Progress</code> / <code>0</code> until real runs pass their independent verification gate.</li>
+            <li><strong>Exact Word Terminology:</strong> Report script-native counts as <span class="term-wrap"><span class="term-label">Orthographic Words</span><button type="button" class="info-trigger" data-term="orthographic_words" aria-label="Explain Orthographic Words">i</button></span> (explicitly distinguishing raw whitespace counts from punctuation-stripped lexical words) rather than ambiguous "tokens".</li>
+            <li><strong>Honest Access Framing:</strong> Describe Vanic's distribution model as <strong>open reference, gated non-commercial research access</strong> (never "Open Data").</li>
+            <li><strong>Stream A Speech Discipline:</strong> Sanskrit chanting audio has consent documentation currently in progress—never label Stream A a "consented corpus" until per-performer consent records are audited and signed off.</li>
+            <li><strong>No Priority Hyperbole:</strong> Never claim "first grammar-grounded Sanskrit AI" (prior art includes Sanskrit Heritage, Vidyut, and 2026 Chennai systems such as Laya).</li>
+            <li><strong>Human-Only Adjudication:</strong> Blind double-annotation disagreements are resolved exclusively by human senior philologists—no AI adjudicators and no synthetic agreement scores.</li>
+            <li><strong>Full Overlap Auditing:</strong> <span class="term-wrap"><span class="term-label">Pretraining Overlap Audits</span><button type="button" class="info-trigger" data-term="overlap_audit" aria-label="Explain Pretraining Overlap Audit">i</button></span> must check <strong>both</strong> DCS and GRETIL / broader digitized archives, because <span class="term-wrap"><span class="term-label">ByT5-Sanskrit</span><button type="button" class="info-trigger" data-term="byt5_sanskrit" aria-label="Explain ByT5-Sanskrit">i</button></span> pretrained beyond DCS.</li>
+          </ul>
+        </div>
+
+        <!-- Core Research Layer Thesis -->
+        <div class="subcard" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+          <div style="max-width: 780px;">
+            <div style="font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; color: var(--purple);">Core Thesis of the Vanic Research Layer</div>
+            <p style="font-size: 0.91rem; color: var(--ink); margin-top: 4px;">
+              <strong>Classical Indic NLP breaks upstream before a model ever trains:</strong> un-deduplicated archives inflate corpus counts, subword BPE tokenizers misalign with <span class="term-wrap"><span class="term-label">Sandhi</span><button type="button" class="info-trigger" data-term="sandhi" aria-label="Explain Sandhi">i</button></span> and <span class="term-wrap"><span class="term-label">Samasa</span><button type="button" class="info-trigger" data-term="samasa" aria-label="Explain Samasa">i</button></span> boundaries, and standard benchmarks overlap heavily with pretraining corpora. Vanic tests a disciplined sequence: <em>cryptographic corpus auditing first</em>, <em>overlap-audited human gold second</em>, and <em>byte-level neuro-symbolic verification + multi-lineage commentary gloss graphs third</em>.
+            </p>
+          </div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a href="#tracks" class="btn btn-primary btn-sm">Explore 6 Tracks</a>
+            <a href="#locker" class="btn btn-green btn-sm">Open Evidence Locker</a>
+            <button id="hero-open-md-btn" type="button" class="btn btn-purple btn-sm">Copy / Download .md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 1: SIX DEFINED RESEARCH TRACKS (TRACK 0 -> TRACK 5)
+         ========================================================================= -->
+    <section id="tracks">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section 1 &middot; Complete Research Architecture</span>
+          <h2 class="section-title">Six Defined Research Tracks (Track 0 &rarr; Track 5)</h2>
+          <p class="section-desc">
+            All six tracks start expanded by default so you, Claude, and faculty reviewers can inspect every research question, protocol, metric, governance guard, mandatory evidence gate, and open scrutiny question.
+          </p>
+        </div>
+
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <button id="tracks-expand-all" type="button" class="btn btn-sm">Expand All</button>
+          <button id="tracks-collapse-all" type="button" class="btn btn-sm">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="card no-print" style="padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div id="track-filters" class="pill-group">
+          <button type="button" class="pill-btn active" data-tfilter="all">All Tracks (6)</button>
+          <button type="button" class="pill-btn" data-tfilter="immediate">Immediate Post-Manifest (Track 0)</button>
+          <button type="button" class="pill-btn" data-tfilter="near">Near-Term Benchmarks (Tracks 1-2)</button>
+          <button type="button" class="pill-btn" data-tfilter="core">Human Gold &amp; Recall Gate (Track 3)</button>
+          <button type="button" class="pill-btn" data-tfilter="proposed">Proposed Graduate R&amp;D (Tracks 4-5)</button>
+        </div>
+        <span id="track-count-lbl" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">Showing 6 of 6 tracks</span>
+      </div>
+
+      <div id="track-list" class="track-list"></div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: PRIOR-ART LANDSCAPE & HONEST NOVELTY BOUNDARIES (7 SYSTEMS)
+         ========================================================================= -->
+    <section id="prior-art">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section 2 &middot; Literature Anchoring (2022&ndash;2026)</span>
+          <h2 class="section-title">Prior-Art Landscape &amp; Honest Novelty Boundaries</h2>
+          <p class="section-desc">
+            Every Vanic research claim is anchored directly against 2022&ndash;2026 published Sanskrit and Indic NLP systems so we reuse strong open engines honestly and never overclaim priority.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Prior System / Study</th>
+              <th style="width: 30%;">What It Already Solves</th>
+              <th style="width: 24%;">Known Limit / Caveat</th>
+              <th style="width: 24%;">Exact Vanic Research Positioning</th>
+            </tr>
+          </thead>
+          <tbody id="prior-art-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: INTERACTIVE 3-WAY BYTE-LEVEL GUARDRAIL SIMULATOR (TRACK 4)
+         ========================================================================= -->
+    <section id="simulator">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section 3 &middot; Track 4 Visual Proof</span>
+          <h2 class="section-title">3-Way Byte-Level Guardrail Simulator (<code>dadhi + atra &rarr; dadhyatra</code>)</h2>
+          <p class="section-desc">
+            Step through Pāṇini 6.1.77 (<em>iko yaṇ aci</em>) to compare <span class="term-wrap"><span class="term-label">Byte-Level Decoding</span><button type="button" class="info-trigger" data-term="byte_level" aria-label="Explain Byte-Level Decoding">i</button></span> on <strong>ByT5-Sanskrit</strong> + <span class="term-wrap"><span class="term-label">Vidyut</span><button type="button" class="info-trigger" data-term="vidyut" aria-label="Explain Vidyut">i</button></span> against <span class="term-wrap"><span class="term-label">Subword Token Misalignment</span><button type="button" class="info-trigger" data-term="token_misalignment" aria-label="Explain Subword Token Misalignment">i</button></span> and an unconstrained baseline.
+          </p>
+        </div>
+
+        <div id="sim-mode-group" class="pill-group no-print">
+          <button type="button" class="pill-btn active" data-smode="byt5">Byte-Level ByT5 + Vidyut</button>
+          <button type="button" class="pill-btn" data-smode="bpe">Subword BPE Misalignment Risk</button>
+          <button type="button" class="pill-btn" data-smode="unconstrained">Unconstrained Baseline</button>
+        </div>
+      </div>
+
+      <div class="card sim-shell">
+        <div id="sim-nodes-row" class="sim-steps-row"></div>
+
+        <div class="subcard" style="padding: 12px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 9px;">
+            <span id="sim-step-badge" class="badge badge-blue">Step 1 of 5</span>
+            <strong id="sim-step-heading" style="font-size: 0.92rem;"></strong>
+          </div>
+          <div class="no-print" style="display: flex; gap: 7px;">
+            <button id="sim-prev-btn" type="button" class="btn btn-sm">&larr; Prev</button>
+            <button id="sim-play-btn" type="button" class="btn btn-sm">Auto-Play</button>
+            <button id="sim-next-btn" type="button" class="btn btn-primary btn-sm">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="sim-main-grid">
+          <div style="display: flex; flex-direction: column; gap: 13px;">
+            <div class="subcard" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div class="pane-lbl">What Happens at This Step</div>
+              <p id="sim-explanation" style="font-size: 0.9rem; color: var(--ink);"></p>
+              <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+                <div class="pane-lbl">Input Tokenization Alignment</div>
+                <div id="sim-token-viz" class="token-viz"></div>
+                <p id="sim-token-note" style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 6px;"></p>
+              </div>
+            </div>
+
+            <div class="subcard" style="padding: 14px 16px;">
+              <div class="pane-lbl" style="margin-bottom: 8px;">3-Way Outcome Comparison</div>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                <div id="sim-card-byt5" class="card" style="padding: 9px; border-radius: 10px; box-shadow: none;">
+                  <div style="font-size: 0.67rem; font-weight: 700; color: var(--green); text-transform: uppercase;">ByT5 + Vidyut</div>
+                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: var(--green); margin-top: 3px;">dadhyatra</div>
+                  <div style="font-size: 0.7rem; color: var(--ink-muted); margin-top: 2px;">1 byte = 1 phoneme</div>
+                </div>
+                <div id="sim-card-bpe" class="card" style="padding: 9px; border-radius: 10px; box-shadow: none;">
+                  <div style="font-size: 0.67rem; font-weight: 700; color: var(--amber); text-transform: uppercase;">Subword BPE</div>
+                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: var(--amber); margin-top: 3px;">seam clash</div>
+                  <div style="font-size: 0.7rem; color: var(--ink-muted); margin-top: 2px;">Brittle DFA masks</div>
+                </div>
+                <div id="sim-card-unc" class="card" style="padding: 9px; border-radius: 10px; box-shadow: none;">
+                  <div style="font-size: 0.67rem; font-weight: 700; color: var(--rose); text-transform: uppercase;">Unconstrained</div>
+                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: var(--rose); margin-top: 3px;">dadhiatra</div>
+                  <div style="font-size: 0.7rem; color: var(--ink-muted); margin-top: 2px;">Fails rejoin check</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard" style="padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 11px;">
+                <div>
+                  <h4 style="font-size: 0.94rem;">Next-Unit Probability Distribution</h4>
+                  <p id="sim-bars-note" style="font-size: 0.79rem; color: var(--ink-muted); margin-top: 2px;"></p>
+                </div>
+                <div style="display: flex; gap: 10px; font-size: 0.71rem; font-family: var(--font-mono); color: var(--ink-muted);">
+                  <span>&#9632; Raw Model</span>
+                  <span style="color: var(--green);">&#9632; Post-Verifier</span>
+                </div>
+              </div>
+              <div id="sim-candidates" style="display: flex; flex-direction: column; gap: 9px;"></div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.79rem; font-family: var(--font-mono);">
+              <span style="color: var(--ink-muted);">Target: <span class="term-wrap"><span class="term-label">Rejoin-Faithful Guarantee</span><button type="button" class="info-trigger" data-term="rejoin_faithful" aria-label="Explain Rejoin-Faithful Guarantee">i</button></span></span>
+              <strong id="sim-winner-label"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="threat-banner">
+          <strong>Mandatory Recall Ceiling Warning (Track 3 Gate):</strong>
+          Measure the exact <span class="term-wrap"><span class="term-label">Symbolic Recall Ceiling</span><button type="button" class="info-trigger" data-term="recall_ceiling" aria-label="Explain Symbolic Recall Ceiling">i</button></span> of Vidyut + Vanic's lexicon on human-adjudicated gold verses before turning on hard decoding masks. Because Vidyut has moderate <em>samāsa</em> coverage and occasional over/under-generation, enforcing a hard mask over an incomplete oracle caps accuracy; Track 4 always benchmarks hard masking against simpler beam-search reranking + rejoin verification.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: ZERO-FABRICATION EVIDENCE LOCKER & DUAL LIVE .md COMPILERS
+         ========================================================================= -->
+    <section id="locker">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section 4 &middot; Zero-Fabrication Evidence Locker &amp; Live .md Export</span>
+          <h2 class="section-title">Evidence Locker, Master Markdown (<code>.md</code>) &amp; SoP-Safe Claims</h2>
+          <p class="section-desc">
+            Every field defaults strictly to honest <code>Pending</code> / <code>In Progress</code> / <code>0</code> status. Plug in verified results only after each gate passes—both live Markdown compilers below automatically withhold any claim whose gate is still open.
+          </p>
+        </div>
+        <button id="open-reset-locker-btn" type="button" class="btn btn-danger btn-sm no-print">Reset Locker to Pending</button>
+      </div>
+
+      <div class="card locker-panel">
+        <div class="locker-grid">
+          <div class="field-group">
+            <label class="field-label" for="ev-date">Manifest Snapshot Date</label>
+            <input id="ev-date" type="text" class="form-input ev-field" data-ekey="manifestDate" placeholder="2026-12-08" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-manifest-st">Strict-Format Manifest Status</label>
+            <select id="ev-manifest-st" class="form-select ev-field" data-ekey="manifestStatus">
+              <option value="In Progress (Finishing Today)">In Progress (Finishing Today)</option>
+              <option value="Verified PASS (Independent Auditor)">Verified PASS (Independent Auditor)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-audit-st">Track 0 Canonical Audit Status</label>
+            <select id="ev-audit-st" class="form-select ev-field" data-ekey="auditStatus">
+              <option value="Pending Manifest Lock (Runs in Hours)">Pending Manifest Lock (Runs in Hours)</option>
+              <option value="Completed & Verified">Completed &amp; Verified</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ev-granthas">Canonical Granthas (Verified Count)</label>
+            <input id="ev-granthas" type="text" class="form-input ev-field" data-ekey="canonicalGranthas" placeholder="Pending manifest verification" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-verses">Canonical Verses (Intact / Unique)</label>
+            <input id="ev-verses" type="text" class="form-input ev-field" data-ekey="canonicalVerses" placeholder="Pending manifest verification" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-words">Orthographic Words (Whitespace / Lexical)</label>
+            <input id="ev-words" type="text" class="form-input ev-field" data-ekey="orthographicWords" placeholder="Pending manifest verification" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ev-lib">Curated Library Editions (Books / Verses)</label>
+            <input id="ev-lib" type="text" class="form-input ev-field" data-ekey="libraryEditions" placeholder="Subject to final manifest" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-dict">Lovable Dictionary &amp; Lexicon Benchmark</label>
+            <input id="ev-dict" type="text" class="form-input ev-field" data-ekey="dictBenchmark" placeholder="Building on Lovable (p50/p99 pending)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-croissant">Croissant 1.1 &amp; License Clearance</label>
+            <select id="ev-croissant" class="form-select ev-field" data-ekey="croissantStatus">
+              <option value="Pending Final Manifest & License Review">Pending Final Manifest &amp; License Review</option>
+              <option value="Validated (0 Errors) & Licenses Cleared">Validated (0 Errors) &amp; Licenses Cleared</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ev-splits">Human-Adjudicated Checked Splits (Honest Count)</label>
+            <input id="ev-splits" type="number" min="0" class="form-input ev-field" data-ekey="checkedSplits" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-iaa">Inter-Annotator Agreement (&kappa; / &alpha; / 95% CI)</label>
+            <input id="ev-iaa" type="text" class="form-input ev-field" data-ekey="iaaMetrics" placeholder="Not yet run (awaiting blind scholar packets)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ev-speech">Stream A Speech Consent Status</label>
+            <select id="ev-speech" class="form-select ev-field" data-ekey="speechStatus">
+              <option value="Collection Underway; Consent Documentation In Progress">Collection Underway; Consent Documentation In Progress</option>
+              <option value="Per-Performer Consent Audited & Verified">Per-Performer Consent Audited &amp; Verified</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 6px;">
+          <div class="compiled-card">
+            <div class="compiled-head">
+              <div>
+                <span class="badge badge-purple">Compiled Output 1 (.md)</span>
+                <h4 style="font-size: 0.94rem; margin-top: 3px;"><code>vanic-research-layer-master.md</code></h4>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button id="copy-master-md-btn" type="button" class="btn btn-primary btn-sm">Copy .md</button>
+                <button id="dl-master-md-btn" type="button" class="btn btn-purple btn-sm">Download .md</button>
+              </div>
+            </div>
+            <textarea id="compiled-master-md" class="compiled-ta" readonly aria-label="Compiled Master Research Layer Markdown"></textarea>
+          </div>
+
+          <div class="compiled-card">
+            <div class="compiled-head">
+              <div>
+                <span class="badge badge-green">Compiled Output 2 (.md)</span>
+                <h4 style="font-size: 0.94rem; margin-top: 3px;"><code>vanic-sop-safe-claims.md</code></h4>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button id="copy-sop-md-btn" type="button" class="btn btn-green btn-sm">Copy Safe Claims</button>
+                <button id="dl-sop-md-btn" type="button" class="btn btn-sm">Download .md</button>
+              </div>
+            </div>
+            <textarea id="compiled-sop-md" class="compiled-ta" readonly aria-label="Compiled SoP Safe Claims Markdown"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5: LIVING RESEARCH DECISIONS & EXPERIMENT LOGBOOK
+         ========================================================================= -->
+    <section id="logbook">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section 5 &middot; Persistent Research Memory</span>
+          <h2 class="section-title">Living Research Decisions &amp; Experiment Logbook</h2>
+          <p class="section-desc">
+            Log dated manifest receipts, overlap audit results, and experimental findings. Saved automatically under <code>vanic_research_layer_master_v1</code> and appended into every compiled <code>.md</code> export.
+          </p>
+        </div>
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <button id="import-json-btn" type="button" class="btn btn-sm">Import JSON</button>
+          <input id="import-json-file" type="file" accept=".json,application/json" style="display: none;" />
+          <button id="restore-log-btn" type="button" class="btn btn-sm">Restore Seed Log</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding: clamp(18px, 3vw, 24px);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span id="log-count-badge" class="badge badge-teal">3 Logged Entries</span>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);">All entries automatically sync into Section 5 of <code>vanic-research-layer-master.md</code>.</span>
+        </div>
+
+        <form id="log-form" class="subcard no-print" style="padding: 14px 16px; margin-top: 13px;">
+          <div class="pane-lbl">Add Dated Research Entry</div>
+          <div class="log-form-grid">
+            <input id="log-title" type="text" class="form-input" placeholder="Title (e.g., Strict manifest verified PASS; Track 0 locked)" required />
+            <select id="log-track" class="form-select" aria-label="Track">
+              <option value="Track 0: Canonical Audit">Track 0: Canonical Audit</option>
+              <option value="Track 1: Lexicon & Stemmer">Track 1: Lexicon &amp; Stemmer</option>
+              <option value="Track 2: Overlap & Baselines">Track 2: Overlap &amp; Baselines</option>
+              <option value="Track 3: HITL & Recall Ceiling">Track 3: HITL &amp; Recall Ceiling</option>
+              <option value="Track 4: Byte-Level Decoding">Track 4: Byte-Level Decoding</option>
+              <option value="Track 5: Gloss Graphs & QA">Track 5: Gloss Graphs &amp; QA</option>
+              <option value="Governance & Sync">Governance &amp; Sync</option>
+            </select>
+            <input id="log-metric" type="text" class="form-input" placeholder="Verified Evidence / Metric (optional)" />
+          </div>
+          <div style="margin-top: 9px; display: flex; flex-direction: column; gap: 9px;">
+            <textarea id="log-note" rows="2" class="form-textarea" placeholder="Record exact commit hash, audit check, or research decision..." required></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm">Add Log Entry</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="log-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Vanic &mdash; Research Layer Master Specification (v1.0)</strong> &middot; vanic.org &middot; library.vanic.org</div>
+      <div style="font-family: var(--font-mono); font-size: 0.74rem;">100% Offline HTML &middot; Live .md Compiler &middot; 6 Tracks &middot; 24 Glossary Terms &middot; LocalStorage: <code>vanic_research_layer_master_v1</code></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. 24-TERM PLAIN-ENGLISH RESEARCH GLOSSARY (EXACT 24 TERMS)
+         ======================================================================= */
+      const GLOSSARY = {
+        /* Data & Audit (6) */
+        orthographic_words: {
+          term: 'Orthographic Words',
+          category: 'Data & Audit',
+          meaning: 'Whitespace-delimited native-script word units measured directly from Devanagari or Tamil text—explicitly separating raw whitespace chunks from punctuation-stripped lexical words, subword BPE tokens, and split padas.',
+          analogy: 'Think of counting space-separated clusters on a printed Sanskrit page before splitting fused compounds.',
+          why: 'Prevents NLP reviewers from mistaking raw whitespace counts for subword tokens or morphologically split lemmas.'
+        },
+        sha256_chain: {
+          term: 'SHA-256 Chain of Custody',
+          category: 'Data & Audit',
+          meaning: 'Binding every canonical output file hash back to its raw source file hashes, pipeline script version, and an independent read-only verifier.',
+          analogy: 'Think of a tamper-evident laboratory ledger linking every finished sample directly back to its raw collection jar.',
+          why: 'Guarantees Track 0 counts can be independently re-verified from disk in seconds.'
+        },
+        croissant_11: {
+          term: 'MLCommons Croissant 1.1 (W3C PROV-O)',
+          category: 'Data & Audit',
+          meaning: 'The Jan 2026 MLCommons dataset metadata standard in JSON-LD encoding files, schemas, W3C PROV-O provenance lineage, and machine-readable usage policies.',
+          analogy: 'Think of a standardized food nutrition label upgraded with a farm-to-table chain of custody.',
+          why: 'Makes Vanic machine-discoverable and auditable on Zenodo and HuggingFace once the final manifest and licenses clear.'
+        },
+        zero_fabrication: {
+          term: 'Zero-Fabrication Provenance',
+          category: 'Data & Audit',
+          meaning: 'Recording absent upstream sources or licenses explicitly as null / needs_review rather than guessing or blanket-stamping an entire archive.',
+          analogy: 'Think of labeling an unsigned painting "attribution pending" instead of forging a museum plaque.',
+          why: 'Prevents transitive legal taint (such as GPL copyleft or restricted source archives) from invalidating a dataset release.'
+        },
+        immutable_ids: {
+          term: 'Immutable Machine IDs',
+          category: 'Data & Audit',
+          meaning: 'Permanent internal verse identifiers (such as bg-1-1) decoupled from human display labels (BG 1.1) and underlying file or server hosting topology.',
+          analogy: 'Think of an ISBN barcode that stays identical even when a book moves from one shelf or edition format to another.',
+          why: 'Keeps blind annotation diffs, gloss-graph edges, and cryptographic citations stable even as Vanic\'s web architecture evolves.'
+        },
+        lexicon_primacy: {
+          term: 'Lexicon Primacy',
+          category: 'Data & Audit',
+          meaning: 'Vanic\'s rule that scholar-curated word glosses always override automatic dictionary fallback lookups.',
+          analogy: 'Think of a specialist clinician\'s case note overriding a generic symptom lookup chart.',
+          why: 'Protects tradition-specific philosophical meanings from being overwritten by generic dictionary definitions.'
+        },
+
+        /* Sanskrit & NLP (6) */
+        sandhi: {
+          term: 'Sandhi',
+          category: 'Sanskrit & NLP',
+          meaning: 'Phonological sound-blending rules where adjacent Sanskrit words fuse across boundaries (e.g., dadhi + atra -> dadhyatra).',
+          analogy: 'Think of spoken English blending "going to" into "gonna", except classical Sanskrit writes the fused form officially.',
+          why: 'Eliminates reliable whitespace boundaries and causes standard tokenizers to slice across phoneme seams.'
+        },
+        samasa: {
+          term: 'Samasa',
+          category: 'Sanskrit & NLP',
+          meaning: 'Recursive Sanskrit nominal compounding where two to ten or more stems fuse into a single unspaced word with ambiguous internal constituency.',
+          analogy: 'Think of stretching "firefighter" until an entire descriptive clause becomes one continuous word.',
+          why: 'Primary failure axis for both frontier LLMs and formal engines like Vidyut (which has moderate samasa support).'
+        },
+        slp1: {
+          term: 'SLP1',
+          category: 'Sanskrit & NLP',
+          meaning: 'Sanskrit Library Phonetic 1: an ASCII transliteration mapping every Sanskrit phoneme to exactly one single-byte character.',
+          analogy: 'Think of universal sheet music where one symbol always corresponds to one exact pitch.',
+          why: 'Field standard across DCS, Sanskrit Heritage, ByT5-Sanskrit, and Vidyut; aligns 1-to-1 with ByT5 bytes.'
+        },
+        byte_level: {
+          term: 'Byte-Level Decoding',
+          category: 'Sanskrit & NLP',
+          meaning: 'Generating text one raw byte at a time (as in ByT5). In ASCII SLP1, every generated byte maps to one exact Sanskrit phoneme.',
+          analogy: 'Think of writing on graph paper where every sound sits neatly inside its own aligned cell.',
+          why: 'Eliminates subword BPE boundary misalignment so Paninian verifiers inspect exact phoneme transitions.'
+        },
+        token_misalignment: {
+          term: 'Subword Token Misalignment',
+          category: 'Sanskrit & NLP',
+          meaning: 'When subword BPE tokenizers (Qwen, Llama) slice UTF-8 Devanagari or SLP1 strings across sandhi boundaries, making formal grammar masking brittle.',
+          analogy: 'Think of attempting millimeter cuts with wooden blocks sawed at random lengths.',
+          why: 'Explains why Track 4 targets byte-level ByT5-Sanskrit instead of forcing sandhi masks onto subword LLMs.'
+        },
+        rejoin_faithful: {
+          term: 'Rejoin-Faithful Guarantee',
+          category: 'Sanskrit & NLP',
+          meaning: 'A mechanical check proving that rejoining predicted split padas using Paninian sandhi rules reproduces the exact original input string.',
+          analogy: 'Think of disassembling a mechanical watch and proving the parts reassemble into the exact same watch.',
+          why: 'Provides Track 4 with a strict, verifiable target: 100% rejoin-faithful splits without losing segmentation accuracy.'
+        },
+
+        /* Evaluation (6) */
+        overlap_audit: {
+          term: 'Pretraining Overlap Audit',
+          category: 'Evaluation',
+          meaning: 'Systematically testing candidate evaluation verses for exact, n-gram, and lemma overlap against both DCS and broader digitized pretraining archives (such as GRETIL).',
+          analogy: 'Think of auditing an exam against both the practice sheet and the full textbook before grading.',
+          why: 'ByT5-Sanskrit pretrained beyond DCS (including GRETIL), so "non-DCS" alone does not guarantee an uncontaminated test set.'
+        },
+        recall_ceiling: {
+          term: 'Symbolic Recall Ceiling',
+          category: 'Evaluation',
+          meaning: 'The maximum fraction of human-verified gold padas and compounds that a formal oracle (Vidyut + lexicon) can construct.',
+          analogy: 'Think of a spellchecker missing 8% of valid technical terms: locking writers inside it caps accuracy at 92%.',
+          why: 'Track 3 must measure this ceiling empirically before Track 4 enables hard grammar logit masking.'
+        },
+        kappa_alpha: {
+          term: "Cohen's Kappa & Krippendorff's Alpha",
+          category: 'Evaluation',
+          meaning: 'Chance-corrected inter-annotator agreement statistics measuring how consistently independent human philologists apply the 7-tier annotation codebook.',
+          analogy: 'Think of two blind judges scoring routines independently to prove the rulebook is unambiguous.',
+          why: 'Proves Vanic gold supervision is reproducible across Sanskrit and Tamil scholars rather than ad-hoc edits.'
+        },
+        bootstrap_ci: {
+          term: 'Verse-Level Bootstrap 95% CI',
+          category: 'Evaluation',
+          meaning: 'Resampling annotated verses 1,000+ times with replacement to report an honest confidence interval around accuracy and agreement metrics.',
+          analogy: 'Think of reporting "86% +/- 3%" instead of a fragile single number on a modest pilot sample.',
+          why: 'Accounts for clustered verse difficulty and prevents overstating results on 100-verse pilot sets.'
+        },
+        span_f1: {
+          term: 'Span-Level F1',
+          category: 'Evaluation',
+          meaning: 'A boundary-exact precision/recall metric grading whether predicted start and end character positions match gold padaccheda and samasa spans.',
+          analogy: 'Think of checking whether two editors highlighted the exact same phrase from first letter to last.',
+          why: 'Provides stricter morphological boundary grading than loose token overlap.'
+        },
+        calibrated_abstention: {
+          term: 'Calibrated Abstention',
+          category: 'Evaluation',
+          meaning: 'Measuring whether a retrieval/QA system explicitly refuses to answer when the indexed Vanic canon lacks primary textual support.',
+          analogy: 'Think of a careful reference librarian saying "we do not hold that source" instead of inventing a quote.',
+          why: 'Eliminates fabricated scripture citations in Track 5C lineage-attributed QA.'
+        },
+
+        /* Prior Art (6) */
+        byt5_sanskrit: {
+          term: 'ByT5-Sanskrit (EMNLP Findings 2024)',
+          category: 'Prior Art',
+          meaning: 'Nehrdich, Hellwig & Keutzer\'s byte-level neural baseline for Sanskrit segmentation, lemmatization, and morphosyntactic tagging (pretrained broadly, fine-tuned on DCS).',
+          analogy: 'Think of the defending champion sprinter: any serious Sanskrit segmentation system must race against it.',
+          why: 'Mandatory Track 2 baseline (under full DCS + GRETIL overlap checks) and Track 4 byte-level backbone.'
+        },
+        vidyut: {
+          term: 'Vidyut (ISCLS 2024-2026)',
+          category: 'Prior Art',
+          meaning: 'Ambuda\'s open-source Rust/Python/WASM Paninian engine implementing 2,000+ Astadhyayi rules in SLP1 with an MIT-licensed Dhatupatha.',
+          analogy: 'Think of an embeddable Paninian rule engine you can verify against instead of hand-coding OpenFst from scratch.',
+          why: 'Serves as Vanic\'s Track 2 rule baseline and Track 4 formal verifier, while auditing its moderate samasa support in Track 3.'
+        },
+        maharaj_reader: {
+          term: 'Maharaj Reader (arXiv:2607.07282, Jul 2026)',
+          category: 'Prior Art',
+          meaning: 'Tamal Maharaj\'s offline HTML Prasthanatrayi reader (2,971 units) with Sankara Bhashya, two-pass LLM checks, rejoin checks, and a human-review overlay.',
+          analogy: 'Think of a deeply engineered offline Advaita study edition focused strictly on Sankara\'s commentary.',
+          why: 'Key prior art using context-free Route B global surface lookup and Advaita-only text—defining Track 5\'s contextual multi-lineage gap.'
+        },
+        crane: {
+          term: 'CRANE (Feb 2025)',
+          category: 'Prior Art',
+          meaning: 'A constrained decoding method that preserves unconstrained chain-of-thought reasoning scratchpads before enforcing strict output grammars (strong on GSM-Symbolic and FOLIO).',
+          analogy: 'Think of allowing scratch paper before filling in a strict multiple-choice bubble sheet.',
+          why: 'Explicitly dropped from Track 4 pure segmentation (no scratchpad needed); parked strictly for optional Track 5C multi-hop QA.'
+        },
+        gloss_graphs: {
+          term: 'Contextual Gloss Graphs',
+          category: 'Prior Art',
+          meaning: 'Directed graphs linking root verse spans to explanatory commentary spans across competing schools: (verse_span) --[explains, lineage]--> (commentary_gloss).',
+          analogy: 'Think of turning centuries of teacher margin notes from multiple philosophical schools into structured weak supervision.',
+          why: 'Moves beyond context-free lookup (Maharaj Route B) and Advaita-only corpora in Track 5A.'
+        },
+        drail_structood: {
+          term: 'DRaiL / StructOOD',
+          category: 'Prior Art',
+          meaning: 'Declarative relational learning frameworks enforcing explicit logical consistency constraints over neural representations and detecting OOD semantic drift.',
+          analogy: 'Think of a logic referee checking whether model interpretations across commentaries remain internally coherent.',
+          why: 'Benchmarked in Track 5B against simpler graph-regularized rerankers to separate genuine theological divergence from hallucination.'
+        }
+      };
+
+      function termHtml(key, labelOverride) {
+        const item = GLOSSARY[key];
+        if (!item) return labelOverride || key;
+        const lbl = labelOverride || item.term;
+        return `<span class="term-wrap"><span class="term-label">${lbl}</span><button type="button" class="info-trigger" data-term="${key}" aria-label="Explain ${item.term}">i</button></span>`;
+      }
+
+      function catBadge(cat) {
+        const map = { 'Data & Audit': 'badge-blue', 'Sanskrit & NLP': 'badge-amber', 'Evaluation': 'badge-green', 'Prior Art': 'badge-teal' };
+        return `<span class="badge ${map[cat] || 'badge-neutral'}">${cat}</span>`;
+      }
+
+      /* =======================================================================
+         2. THE 6 RESEARCH TRACKS (TRACK 0 THROUGH TRACK 5)
+         ======================================================================= */
+      const TRACKS = [
+        {
+          id: 'T0',
+          bucket: 'immediate',
+          cardCls: 't-immediate',
+          statusBadge: 'badge-green',
+          statusText: 'Immediate Post-Manifest (Wraps in Hours -> SoP-Ready)',
+          title: 'Track 0: Deterministic Canonical Corpus Audit & Provenance Science',
+          subtitle: 'Strict canonical schema, verse-level deduplication preserving refrains & cross-grantha tags, and independent verification.',
+          rqHtml: `<strong>Primary Research Question:</strong> How severely do un-deduplicated digitized Indic archives (multi-column inflation, stacked recensions, anthology double-counting, Pada Indexes, and blank shells) distort reported corpus scale—and how can deterministic verse-level hashing preserve intact reader editions while reporting strictly unique content?`,
+          rqPlain: 'How severely do un-deduplicated digitized Indic archives (multi-column inflation, stacked recensions, anthology double-counting, Pada Indexes, and blank shells) distort reported corpus scale—and how can deterministic verse-level hashing preserve intact reader editions while reporting strictly unique content?',
+          overviewHtml: `Runs within hours of locking today's strict-format Manifest. Uses a ${termHtml('sha256_chain')} and ${termHtml('zero_fabrication')} policy to report intact canonical ${termHtml('orthographic_words')} alongside strictly unique corpus-wide lexical words, while keeping ${termHtml('immutable_ids')} anchored across both the Research Corpus and Curated Library Editions.`,
+          methodItems: [
+            'Enforce one strict canonical schema across folder-specific adapters (eliminating format mixing, silent skips, and multi-column double-counting).',
+            'Route non-text lookup artifacts (Pada Indexes) and target-language translations into an explicit exclusion audit log.',
+            'Deduplicate at the verse level across duplicate editions of the same Grantha: quash repeating verses, rescue genuinely exclusive shlokas, archive near-duplicate pathabheda variants cleanly, and preserve legitimate within-book refrains.',
+            'Tag cross-Grantha repeats (e.g., Bhagavadgita within Mahabharata) via verse hashes rather than deleting them so reader books stay intact while corpus-wide unique counts remain exact.',
+            'Run a separate independent read-only verifier to recompute every SHA-256 digest, byte size, verse count, raw whitespace orthographic word count, and punctuation-stripped lexical word count from disk; emit LICENSES.md, provenance.json, and MLCommons Croissant 1.1 (W3C PROV-O) only after license review.'
+          ],
+          metricsItems: [
+            '100% file conservation rate across raw inputs (merged, archived variant, or logged exclusion; 0 parse errors).',
+            'Transparent dual counts: Intact Canonical Verses & Orthographic Words vs. Strictly Unique Corpus-Wide Verses & Lexical Words.',
+            'Deduplication delta: repeating verses quashed vs. exclusive verses rescued.',
+            'Cryptographic integrity: 0 missing SHA-256 digests, 0 null byte counts, 0 zero-verse or zero-word corruptions.'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Governance Guards:</strong> (1) Naive global verse deletion breaks within-book refrains (e.g., Chandogya Upanisad) and empties nested classics (e.g., Isa Upanisad inside Sukla Yajurveda). (2) Auto-stamping missing upstream licenses introduces transitive legal taint (e.g., sanskritdocuments.org restrictions or BBT copyright). Unverified headers stay explicitly <code>null / needs_review</code>.`,
+          gatePlain: 'Independent read-only verifier exits PASS against the locked Manifest; exact dated orthographic word counts and deduplication deltas are logged before citing in the SoP.',
+          scrutinyQuestions: [
+            'What exact character-similarity threshold separates genuine pathabheda (variants to archive) from exclusive verses to merge?',
+            'Should the canonical Research Corpus and Curated Library Editions share a single top-level Merkle root or versioned linked manifests?'
+          ]
+        },
+        {
+          id: 'T1',
+          bucket: 'near',
+          cardCls: 't-near',
+          statusBadge: 'badge-blue',
+          statusText: 'Near-Term Systems Benchmark (Post-Lovable Dictionary Sync)',
+          title: 'Track 1: Lexical Systems Benchmarking & Heuristic Stemmer Error Taxonomy',
+          subtitle: '10,000-query SLP1 lookup p50/p95/p99 latency, bytes, and RAM vs. monolithic JSON & SQLite, plus stemmer error taxonomy.',
+          rqHtml: `<strong>Primary Research Question:</strong> What are the empirical cold/warm latency, payload, and RAM trade-offs of Vanic's sharded ${termHtml('slp1')} dictionary (once the Lovable dictionary build stabilizes) compared against monolithic JSON and SQLite, and where do deterministic stemming/enclitic rules systematically fail?`,
+          rqPlain: 'What are the empirical cold/warm latency, payload, and RAM trade-offs of Vanic\'s sharded SLP1 dictionary (once the Lovable dictionary build stabilizes) compared against monolithic JSON and SQLite, and where do deterministic stemming/enclitic rules systematically fail?',
+          overviewHtml: `Replaces speed claims with reproducible profiling tied to the finalized Lovable dictionary commit, while classifying deterministic (non-LLM) stemmer misses across ${termHtml('sandhi')}, ${termHtml('samasa')}, and unseen inflections—and confirming Cologne dictionary isolation from GPL Heritage lists.`,
+          methodItems: [
+            'Generate a deterministic seeded workload of 10,000 SLP1 lookup queries (high-frequency heads, rare stems, and 10% true misses) across cold-start and warm-cache regimes.',
+            'Benchmark the finalized Lovable dictionary shards against a gitignored temporary monolithic JSON file and an indexed SQLite table on identical hardware.',
+            'Run Vanic\'s deterministic stemmer and enclitic rules across a stratified sample of canonical verse (sloka) and commentary prose, categorizing unresolved forms by length, sandhi boundary type, and compound depth.',
+            'Audit dictionary shard provenance to verify Cologne dictionaries (MW, Apte, Sabdakalpadruma, Vacaspatyam, Amarakosa) remain 100% isolated from GPL/copyleft Sanskrit Heritage inflected word lists.'
+          ],
+          metricsItems: [
+            'Cold-start time (ms), p50 / p95 / p99 per-lookup latency (ms), average bytes transferred per cold lookup, and peak RSS RAM (MB).',
+            'Deterministic stemmer taxonomy: direct lexicon hit %, heuristic-resolved %, and unresolved % stratified by token length and genre (verse vs. prose).',
+            'Copyleft isolation check: 0 GPL Sanskrit Heritage files inside redistributed dictionary bundles.'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Guards:</strong> Benchmarking an older snapshot while the dictionary is actively changing on Lovable invalidates the report. Pin the exact dictionary commit hash inside every benchmark output and withhold p50/p99 claims until the stabilized build finishes.`,
+          gatePlain: 'Reproducible benchmark script + logged Markdown/JSON report pinned to the stabilized Lovable dictionary commit; zero latency claims until completed.',
+          scrutinyQuestions: [
+            'At what query concurrency or browser cache footprint does WASM SQLite overtake static JSON sharding?',
+            'Which recurring heuristic stemmer misses should be delegated to Vidyut (Tracks 2 & 4) rather than patched with brittle regex rules?'
+          ]
+        },
+        {
+          id: 'T2',
+          bucket: 'near',
+          cardCls: 't-near',
+          statusBadge: 'badge-blue',
+          statusText: 'Graduate Research Pillar 1 (Contamination-Audited Evaluation)',
+          title: 'Track 2: Contamination-Audited Morphological Baselines & Overlap Forensics',
+          subtitle: 'Auditing exact, n-gram, and lemma overlap against BOTH DCS and GRETIL before benchmarking 4 SOTA baselines.',
+          rqHtml: `<strong>Primary Research Question:</strong> How much do reported Sanskrit ${termHtml('sandhi')} splitting, ${termHtml('samasa')} segmentation, and morphological tagging scores shift once evaluation sets are audited for exact, n-gram, and lemma overlap against <strong>both</strong> DCS and GRETIL / broader digitized pretraining archives?`,
+          rqPlain: 'How much do reported Sanskrit sandhi splitting, samasa segmentation, and morphological tagging scores shift once evaluation sets are audited for exact, n-gram, and lemma overlap against both DCS and GRETIL / broader digitized pretraining archives?',
+          overviewHtml: `Addresses a core validity threat in Sanskrit NLP: ${termHtml('byt5_sanskrit')} fine-tuned on DCS but pretrained broadly across GRETIL and digitized archives, while frontier LLMs memorize classics like the Bhagavadgita. Track 2 runs a full ${termHtml('overlap_audit')} before comparing four non-straw-man baselines with ${termHtml('bootstrap_ci')}.`,
+          methodItems: [
+            'Build an automated overlap-forensics pipeline checking candidate evaluation verses against BOTH DCS and GRETIL (plus public classics) across three levels: exact normalized SLP1 match, 5-gram shingle overlap, and lemma-sequence overlap.',
+            'Split evaluation data transparently into a Known-Overlap Reference Subset and a Strictly Audited Low-Overlap Held-Out Subset.',
+            'Benchmark four baselines under identical canonical SLP1 formatting: ByT5-Sanskrit (EMNLP Findings 2024), Vidyut (ISCLS 2024), Sanskrit Heritage (Huet FST), and current-generation frontier/open LLMs.',
+            'Stratify accuracy and error curves by compound depth (1, 2, 3, 4+ constituents), sandhi class (svara, vyanjana, visarga), and genre (metrical verse vs. technical commentary prose).'
+          ],
+          metricsItems: [
+            'Exact verse-level split match rate and boundary-exact Span-Level F1 on padaccheda and samasa boundaries.',
+            'Mechanical rejoin-faithfulness rate (whether Paninian sandhi rejoin reproduces the exact original string).',
+            'Measured accuracy drop from known-overlap to low-overlap held-out verses, reported with 1,000-resample verse-level bootstrap 95% CIs.'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Guards:</strong> Calling a text "non-DCS" does NOT prove zero leakage for ByT5-Sanskrit because GRETIL entered pretraining. Always publish exact overlap percentages next to every baseline table instead of asserting zero contamination without proof.`,
+          gatePlain: 'Published overlap-audit script + 4-baseline comparison table with DCS + GRETIL overlap notes, compound-depth breakdown, and verse-level bootstrap 95% CIs.',
+          scrutinyQuestions: [
+            'What n-gram / lemma overlap threshold cleanly distinguishes memorized verses from genuinely unseen classical syntax in Sanskrit?',
+            'Do rule-based engines (Vidyut, Sanskrit Heritage) exhibit flatter degradation on low-overlap technical prose than ByT5-Sanskrit?'
+          ]
+        },
+        {
+          id: 'T3',
+          bucket: 'core',
+          cardCls: 't-core',
+          statusBadge: 'badge-amber',
+          statusText: 'Human Gold & Mandatory Recall Ceiling Gate for Track 4',
+          title: 'Track 3: Scholarly HITL Workbench, Blind Adjudication & Symbolic Recall Ceilings',
+          subtitle: 'Frozen 7-tier codebook, /studio Adjudication Mode (human-only), Dual Pilots, and empirical Vidyut recall ceiling audit.',
+          rqHtml: `<strong>Primary Research Question:</strong> Can a philologist-centered 7-tier codebook with blind double-annotation and human senior adjudication achieve high inter-annotator reliability (${termHtml('kappa_alpha')}, ${termHtml('span_f1')}), and what is the empirical ${termHtml('recall_ceiling')} of ${termHtml('vidyut')} + Vanic's lexicon on human-adjudicated classical texts?`,
+          rqPlain: 'Can a philologist-centered 7-tier codebook with blind double-annotation and human senior adjudication achieve high inter-annotator reliability (Cohen\'s kappa, Krippendorff\'s alpha, span F1), and what is the empirical recall ceiling of Vidyut + Vanic\'s lexicon on human-adjudicated classical texts?',
+          overviewHtml: `Recognizes that human philological verification—not code generation—governs gold data quality. Aligns with ongoing Lovable edits in <code>/studio</code>, strictly enforces ${termHtml('lexicon_primacy')} and ${termHtml('immutable_ids')}, bans AI adjudicators, and measures the exact symbolic recall cap before Track 4 decoding begins.`,
+          methodItems: [
+            'Freeze the 7-Tier Annotation Codebook (Edition Metadata -> Root Text -> SLP1 Normalization -> Padaccheda -> Samasa & Morphology -> Parallel Commentary Alignment -> Human Senior Adjudication).',
+            'Ship Adjudication Mode inside /studio (aligned with ongoing Lovable schema edits): load two blind scholar JSON files, join strictly by immutable machine ID (bg-1-1), highlight span diffs, and allow Accept A / Accept B / Custom Edit strictly by a human senior validator (zero LLM adjudicators).',
+            'Execute Dual Pilots: (a) 72-verse Bhagavadgita pilot strictly for multi-lineage commentary UX and workflow testing, and (b) 100+ overlap-audited held-out verses for blind double-annotated gold evaluation.',
+            'Run the Mandatory Empirical Recall Ceiling Audit: measure what fraction of human-adjudicated gold padas and compounds Vidyut + Vanic\'s lexicon can derive before turning on Track 4 constrained decoding.'
+          ],
+          metricsItems: [
+            'Pre-adjudication agreement: exact verse agreement, Cohen\'s kappa, Krippendorff\'s alpha, and Span-Level F1.',
+            '1,000-resample verse-level bootstrap 95% confidence intervals around every agreement metric.',
+            'HCI workflow telemetry: minutes per verse with vs. without lexicon pre-fill.',
+            'Empirical Symbolic Recall Ceiling (% of gold splits derivable by Vidyut + Vanic lexicon, with categorized OOV/samasa miss analysis).'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Guards:</strong> (1) Never use an LLM as tie-breaker or adjudicator—that circularly contaminates evaluation. (2) Never present Bhagavadgita pilot verses as an uncontaminated model benchmark. (3) Keep checked word splits honestly reported at 0 until verified adjudicated exports land.`,
+          gatePlain: 'Frozen 7-tier codebook + live /studio Adjudication Mode + 100+ human-adjudicated verses with verse-level bootstrap 95% CIs + measured Vidyut recall ceiling.',
+          scrutinyQuestions: [
+            'Should Tier 5 morphological labels align to DCS/UD-Sanskrit tags or native Vidyut/Paninian categories?',
+            'How should the codebook annotate poetic double-meanings (slesa) where two distinct padacchedas are simultaneously valid?'
+          ]
+        },
+        {
+          id: 'T4',
+          bucket: 'proposed',
+          cardCls: 't-proposed',
+          statusBadge: 'badge-purple',
+          statusText: 'Proposed Graduate Research Pillar 2 (Exploratory)',
+          title: 'Track 4: Faithful-by-Construction Byte-Level Neuro-Symbolic Decoding',
+          subtitle: '1-byte-per-phoneme ASCII SLP1 on ByT5-Sanskrit + Vidyut rejoin verifier; CRANE dropped from pure segmentation.',
+          rqHtml: `<strong>Primary Research Question:</strong> Conditional on Track 3's measured ${termHtml('recall_ceiling')}, can pairing ${termHtml('byte_level')} on ${termHtml('byt5_sanskrit')} (1 ASCII ${termHtml('slp1')} byte = 1 exact phoneme) with ${termHtml('vidyut')} achieve a 100% ${termHtml('rejoin_faithful')} without sacrificing segmentation accuracy relative to unconstrained neural SOTA?`,
+          rqPlain: 'Conditional on Track 3\'s measured recall ceiling, can pairing byte-level decoding on ByT5-Sanskrit (1 ASCII SLP1 byte = 1 exact phoneme) with Vidyut achieve a 100% rejoin-faithful guarantee without sacrificing segmentation accuracy relative to unconstrained neural SOTA?',
+          overviewHtml: `Avoids hand-compiled OpenFst pipelines and subword BPE masking (which suffers from ${termHtml('token_misalignment')}) by matching 1-byte SLP1 phonemes directly to ByT5 byte steps. Explicitly drops ${termHtml('crane')} from pure segmentation because *sandhi*/*samāsa* splitting has no reasoning scratchpad.`,
+          methodItems: [
+            'Normalize all inputs/outputs strictly into canonical ASCII SLP1 so ByT5 byte boundaries align 1-to-1 with Sanskrit phonemes.',
+            'Run a clean 4-way controlled ablation on Track 3\'s overlap-audited held-out gold set:',
+            '  (1) Unconstrained subword LLM (BPE tokenization baseline)',
+            '  (2) Unconstrained ByT5-Sanskrit (byte-level neural SOTA)',
+            '  (3) ByT5-Sanskrit + Vidyut beam-search reranking & mechanical rejoin verification (soft neuro-symbolic filter)',
+            '  (4) ByT5-Sanskrit + incremental Vidyut prefix/rejoin constrained decoding with a calibrated escape hatch for rare/archaic forms outside the measured recall ceiling.'
+          ],
+          metricsItems: [
+            'Mechanical rejoin-faithfulness rate (target: 100% on constrained/verified outputs vs. unconstrained neural baselines).',
+            'Padaccheda & Samasa Span-Level F1 (testing for zero accuracy drop—or compound-depth improvements—over unconstrained ByT5-Sanskrit).',
+            'Inference latency overhead (ms/verse) comparing beam reranking vs. incremental per-step byte logit masking.',
+            'Escape-hatch trigger rate and precision on archaic/Vedic forms missed by Vidyut.'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Guards:</strong> Vidyut is an imperative Rust engine with moderate samasa coverage, not a pre-compiled WFST. If Track 3 measures a Vidyut recall ceiling below ~95%, hard masking will cap accuracy and beam-search reranking + rejoin verification should take priority.`,
+          gatePlain: 'Strictly framed as Proposed Graduate Research until Track 3 recall ceiling is measured and the 4-way ablation table is run.',
+          scrutinyQuestions: [
+            'Does top-k beam reranking with deterministic Vidyut rejoin verification capture nearly all the benefit of per-step byte masking at far lower engineering cost?',
+            'How should the calibrated escape hatch distinguish a genuine archaic compound from a neural hallucination?'
+          ]
+        },
+        {
+          id: 'T5',
+          bucket: 'proposed',
+          cardCls: 't-proposed',
+          statusBadge: 'badge-purple',
+          statusText: 'Proposed Graduate Research Pillar 3 (Exploratory / Gated)',
+          title: 'Track 5: Context-Aware Multi-Lineage Gloss Graphs, Relational Consistency & Cited QA',
+          subtitle: '5A Contextual Gloss Graphs, 5B DRaiL/StructOOD vs. graph rerankers, 5C Cited QA & abstention, 5D Consent-gated speech.',
+          rqHtml: `<strong>Primary Research Question:</strong> Can parallel classical commentaries (<em>bhāṣyas</em> across Śaṅkara, Rāmānuja, Madhva, and Tamil lineages) serve as context-aware ${termHtml('gloss_graphs')}—moving beyond context-free lookup (${termHtml('maharaj_reader')} Route B)—to improve compound disambiguation and power lineage-attributed QA with ${termHtml('calibrated_abstention')}?`,
+          rqPlain: 'Can parallel classical commentaries (bhasyas across Sankara, Ramanuja, Madhva, and Tamil lineages) serve as context-aware gloss graphs—moving beyond context-free lookup (Maharaj Jul 2026 Route B)—to improve compound disambiguation and power lineage-attributed QA with calibrated abstention?',
+          overviewHtml: `Extends Vanic from single-verse morphology into comparative philology, relational verification (${termHtml('drail_structood')} compared against lightweight graph rerankers), SHA-256 citation grounding, and a strictly consent-gated speech track.`,
+          methodItems: [
+            '5A — Contextual Gloss Graphs: Extract directed (verse_span) --[explains, lineage]--> (commentary_gloss) edges across Sankara (Advaita), Ramanuja (Visistadvaita), Madhva (Dvaita), and Tamil commentaries anchored to immutable IDs (bg-1-1), moving beyond Maharaj\'s context-free Route B lookup.',
+            '5B — Cross-Commentary Relational Consistency: Benchmark declarative relational constraints (DRaiL / StructOOD) directly against simpler contrastive or graph-regularized rerankers to separate authentic theological divergence from semantic hallucination.',
+            '5C — Lineage-Attributed Hybrid QA & Abstention: Combine SLP1-stemmed BM25 + dense retrieval bound to SHA-256 manifest hashes, separate lineages explicitly, evaluate abstention on an adversarial unanswerable-query suite, and optionally test CRANE for multi-hop reasoning.',
+            '5D — Consent-Gated Stream A Speech & Code-Switching: Evaluate Sanskrit chanting alignment and multi-speaker code-switched meeting audio strictly after per-performer consent records are audited and cleared.'
+          ],
+          metricsItems: [
+            'Gloss-graph edge extraction F1 against a human-annotated multi-lineage seed set.',
+            'Contextual compound disambiguation accuracy vs. context-free global lookup (Route B baseline).',
+            'Citation faithfulness (100% SHA-256 anchored spans), lineage attribution accuracy, and abstention F1 / false-answer rate on adversarial unanswerable queries.'
+          ],
+          threatHtml: `<strong>Failure Modes &amp; Guards:</strong> (1) Prose bhasyas embed unmarked quotations and purvapaksa (interlocutor objections) that generate noisy graph edges. (2) Retrieval can silently favor whichever tradition has the largest digitized text share. (3) Stream A audio stays strictly unclaimed as "consented" until consent verification completes.`,
+          gatePlain: 'Explicitly framed as Exploratory / Proposed Graduate Research; zero public claims until prototypes carry evaluated benchmarks (and audited per-performer consent for 5D).',
+          scrutinyQuestions: [
+            'Does full declarative ILP inference (DRaiL) empirically beat a lightweight graph-regularized reranker on parallel commentary embeddings?',
+            'What adversarial unanswerable-query benchmark best stress-tests calibrated abstention across classical Indian lineages?'
+          ]
+        }
+      ];
+
+      /* =======================================================================
+         3. 7-SYSTEM PRIOR-ART MATRIX (2022-2026)
+         ======================================================================= */
+      const PRIOR_ART = [
+        {
+          sysHtml: `${termHtml('byt5_sanskrit')}`,
+          solves: 'Byte-level neural SOTA for Sanskrit segmentation, lemmatization, and morphosyntactic tagging (fine-tuned on DCS; accessible via Dharmamitra).',
+          caveat: 'Pretrained broadly on GRETIL and digitized corpora (overlap risk beyond DCS alone); offers no mechanical sandhi rejoin guarantee.',
+          vanic: 'Mandatory Track 2 baseline under full DCS + GRETIL overlap audits; byte-level backbone for Track 4.'
+        },
+        {
+          sysHtml: `${termHtml('vidyut')}`,
+          solves: 'Open-source Rust/Python/WASM Paninian engine (2,000+ Astadhyayi rules in SLP1) with an MIT-licensed Dhatupatha.',
+          caveat: 'Moderate samasa support, occasional over/under-generation in vidyut-cheda, and imperative API rather than a pre-compiled WFST.',
+          vanic: 'Track 2 rule baseline; Track 3 empirical recall ceiling audit before wrapping as Track 4 rejoin verifier.'
+        },
+        {
+          sysHtml: `<strong>Sanskrit Heritage &amp; TransLIST</strong><br><span class="badge badge-neutral" style="margin-top:4px;">Huet FST &middot; EMNLP 2022</span>`,
+          solves: 'Finite-state Paninian sandhi lattices (Heritage) and lexicon-informed Transformer segmentation (TransLIST).',
+          caveat: 'Proves FST + neural reranking is established prior art; Heritage inflected word lists carry copyleft (GPL) redistribution rules.',
+          vanic: 'Cite honestly (never claim FST + neural as novel); keep Vanic dictionaries strictly isolated from GPL Heritage lists.'
+        },
+        {
+          sysHtml: `${termHtml('maharaj_reader')}`,
+          solves: 'Offline HTML Prasthanatrayi reader (2,971 units) with Sankara Bhashya, two-pass LLM checks, rejoin checks, and human-review overlay.',
+          caveat: 'Advaita (Sankara) only; relies on context-free "Route B" global surface lookup with zero local sentence disambiguation.',
+          vanic: 'Cite directly; Track 5 differentiates via Vaisnava + Tamil lineages and contextual gloss-graph disambiguation.'
+        },
+        {
+          sysHtml: `<strong>Sanskrit Voyager</strong><br><span class="badge badge-neutral" style="margin-top:4px;">EMNLP 2025 Demo</span>`,
+          solves: 'Interactive web reader, search, and linguistic parsing across 900+ Sanskrit texts.',
+          caveat: 'Focuses on browsing and parsing rather than strict-schema cryptographic manifests, blind adjudication, or parallel lineages.',
+          vanic: 'Vanic emphasizes audit-proof SHA-256 provenance (Track 0), blind human adjudication (Track 3), and multi-lineage alignment.'
+        },
+        {
+          sysHtml: `<strong>Santham &amp; Frontiers AI</strong><br><span class="badge badge-neutral" style="margin-top:4px;">ISCLS / 2026</span>`,
+          solves: '90,149 Sanskrit-Tamil parallel pairs (Santham) and uncertainty-aware LLM sandhi/compound splitting (2026 Frontiers AI).',
+          caveat: 'Standalone benchmarks without unified cross-archive deduplication manifests or multi-lineage commentary supervision.',
+          vanic: 'Direct reference anchor for Vanic\'s joint Sanskrit + Tamil canonical archive and uncertainty/abstention evaluation.'
+        },
+        {
+          sysHtml: `<strong>2026 Chennai Grammar-Grounded Sanskrit LLMs</strong><br><span class="badge badge-neutral" style="margin-top:4px;">Jan &amp; Sep 2026 (e.g., Laya)</span>`,
+          solves: 'Publicly launched grammar-grounded Sanskrit AI systems verifying generated outputs against Panini\'s Astadhyayi.',
+          caveat: 'Confirms active parallel industry/academic work in grammar-verified Sanskrit generation.',
+          vanic: 'Hard honesty guardrail: Vanic NEVER claims to be the "first grammar-grounded Sanskrit AI"—focusing instead on auditable provenance, overlap forensics, and reproducible ablations.'
+        }
+      ];
+
+      /* =======================================================================
+         4. STATE & ZERO-FABRICATION DEFAULTS ("vanic_research_layer_master_v1")
+         ======================================================================= */
+      const STORAGE_KEY = 'vanic_research_layer_master_v1';
+
+      const SEED_LOGS = [
+        {
+          id: 'rlog_1',
+          date: '2026-12-08',
+          track: 'Governance & Sync',
+          metric: 'Manifest Finishing Today -> Track 0 Next',
+          title: 'Platform Dependencies Locked & Research Layer Master Spec Initialized',
+          note: 'Anchored the entire Research Layer to the strict-format Manifest being wrapped up today with the team. Reflected active Lovable updates to the dictionary, evolving web architecture, and /studio, and placed the Deterministic Canonical Corpus Audit as Track 0 so verified deduplicated numbers enter the SoP cleanly within hours of manifest lock.'
+        },
+        {
+          id: 'rlog_2',
+          date: '2026-12-08',
+          track: 'Track 2: Overlap & Baselines',
+          metric: 'DCS + GRETIL Overlap Audit Mandatory',
+          title: 'Contamination Protocol Expanded Beyond DCS Alone',
+          note: 'Because ByT5-Sanskrit pretrained broadly on GRETIL and other digitized Sanskrit archives beyond DCS, Track 2 requires exact, 5-gram, and lemma overlap auditing against both DCS and GRETIL before reporting held-out baseline comparisons.'
+        },
+        {
+          id: 'rlog_3',
+          date: '2026-12-08',
+          track: 'Track 4: Byte-Level Decoding',
+          metric: 'CRANE Dropped; Recall Ceiling Gate Added',
+          title: 'Track 4 Neuro-Symbolic Design Hardened Against Prior Art',
+          note: 'Standardized Track 4 on 1-byte-per-phoneme ASCII SLP1 decoding with ByT5-Sanskrit + Vidyut (eliminating subword BPE boundary clashes), dropped CRANE from pure segmentation, banned AI adjudicators in Track 3, and added a mandatory empirical Vidyut recall ceiling audit before enabling hard masks.'
+        }
+      ];
+
+      function defaultState() {
+        return {
+          theme: null,
+          evidence: {
+            manifestDate: '2026-12-08',
+            manifestStatus: 'In Progress (Finishing Today)',
+            auditStatus: 'Pending Manifest Lock (Runs in Hours)',
+            canonicalGranthas: '',
+            canonicalVerses: '',
+            orthographicWords: '',
+            libraryEditions: '',
+            dictBenchmark: '',
+            croissantStatus: 'Pending Final Manifest & License Review',
+            checkedSplits: '0',
+            iaaMetrics: '',
+            speechStatus: 'Collection Underway; Consent Documentation In Progress'
+          },
+          logbook: SEED_LOGS.map(x => ({ ...x }))
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          const d = defaultState();
+          return {
+            theme: p.theme || null,
+            evidence: { ...d.evidence, ...(p.evidence || {}) },
+            logbook: Array.isArray(p.logbook) ? p.logbook : d.logbook
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      let appState = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (err) {}
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, variant) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (variant ? ' ' + variant : '');
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 220);
+        }, 2700);
+      }
+
+      /* Reliable iframe-safe copy using hidden textarea + document.execCommand('copy') */
+      function copyTextSafe(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) {
+            showToast(label || 'Copied to clipboard.', 'success');
+            return true;
+          }
+        } catch (err) {}
+        showToast('Copy blocked — select text manually and press Ctrl+C.', 'warn');
+        return false;
+      }
+
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded ' + filename, 'success');
+        } catch (err) {
+          showToast('Download blocked by browser.', 'warn');
+        }
+      }
+
+      /* Theme Toggle */
+      const rootEl = document.documentElement;
+      const themeLabel = document.getElementById('theme-label');
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          rootEl.setAttribute('data-theme', 'dark');
+          themeLabel.textContent = 'Light Mode';
+        } else {
+          rootEl.removeAttribute('data-theme');
+          themeLabel.textContent = 'Dark Mode';
+        }
+        appState.theme = mode;
+        saveState();
+      }
+      if (appState.theme) applyTheme(appState.theme);
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* =======================================================================
+         5. POPOVER & 24-TERM SEARCHABLE GLOSSARY DRAWER
+         ======================================================================= */
+      const popover = document.getElementById('info-popover');
+      let activeTrigger = null, isPinned = false, hoverTimer = null;
+
+      function positionPopover(el) {
+        const r = el.getBoundingClientRect(), pad = 12;
+        popover.style.left = '0px'; popover.style.top = '0px';
+        const pr = popover.getBoundingClientRect();
+        const w = pr.width || 355, h = pr.height || 240;
+        let left = Math.max(pad, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - pad));
+        let top = r.bottom + 10;
+        if (top + h > window.innerHeight - pad) {
+          top = r.top - h - 10 >= pad ? r.top - h - 10 : Math.max(pad, window.innerHeight - h - pad);
+        }
+        popover.style.left = Math.round(left) + 'px';
+        popover.style.top = Math.round(top) + 'px';
+      }
+
+      function openPopover(el, pin) {
+        const entry = GLOSSARY[el.getAttribute('data-term')];
+        if (!entry) return;
+        clearTimeout(hoverTimer);
+        if (activeTrigger && activeTrigger !== el) activeTrigger.setAttribute('aria-expanded', 'false');
+        activeTrigger = el;
+        if (pin) isPinned = true;
+        document.getElementById('pop-cat-wrap').innerHTML = catBadge(entry.category);
+        document.getElementById('pop-title').textContent = entry.term;
+        document.getElementById('pop-meaning').textContent = entry.meaning;
+        document.getElementById('pop-analogy').textContent = entry.analogy;
+        document.getElementById('pop-why').textContent = entry.why;
+        el.setAttribute('aria-expanded', 'true');
+        popover.setAttribute('aria-hidden', 'false');
+        popover.classList.add('visible');
+        positionPopover(el);
+      }
+
+      function closePopover() {
+        clearTimeout(hoverTimer);
+        if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+        activeTrigger = null; isPinned = false;
+        popover.setAttribute('aria-hidden', 'true');
+        popover.classList.remove('visible');
+      }
+
+      document.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        const btn = e.target.closest && e.target.closest('.info-trigger[data-term]');
+        if (btn && !isPinned) openPopover(btn, false);
+      }, true);
+      document.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
+        const btn = e.target.closest && e.target.closest('.info-trigger[data-term]');
+        if (btn && !isPinned) { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => { if (!isPinned) closePopover(); }, 180); }
+      }, true);
+      popover.addEventListener('pointerenter', () => clearTimeout(hoverTimer));
+      popover.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'touch' && !isPinned) { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => { if (!isPinned) closePopover(); }, 180); }
+      });
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('.info-trigger[data-term]');
+        if (btn) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (activeTrigger === btn && isPinned) closePopover();
+          else openPopover(btn, true);
+          return;
+        }
+        if (popover.classList.contains('visible') && !popover.contains(e.target)) closePopover();
+      });
+      document.getElementById('pop-close-btn').addEventListener('click', closePopover);
+      window.addEventListener('scroll', () => { if (activeTrigger && popover.classList.contains('visible')) positionPopover(activeTrigger); }, { passive: true });
+      window.addEventListener('resize', () => { if (activeTrigger && popover.classList.contains('visible')) positionPopover(activeTrigger); });
+
+      const drawer = document.getElementById('glossary-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const gSearch = document.getElementById('glossary-search');
+      let gCat = 'All';
+
+      function renderGlossary() {
+        const q = gSearch.value.trim().toLowerCase();
+        const items = Object.values(GLOSSARY).filter(i =>
+          (gCat === 'All' || i.category === gCat) &&
+          (!q || i.term.toLowerCase().includes(q) || i.meaning.toLowerCase().includes(q) || i.analogy.toLowerCase().includes(q) || i.why.toLowerCase().includes(q))
+        );
+        const list = document.getElementById('glossary-list');
+        if (!items.length) {
+          list.innerHTML = `<div class="subcard" style="padding:18px;text-align:center;font-size:0.86rem;color:var(--ink-muted);">No matching terms found.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(i => `
+          <div class="glossary-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h4 style="font-family:var(--font-serif);font-size:0.97rem;">${esc(i.term)}</h4>
+              ${catBadge(i.category)}
+            </div>
+            <p style="font-size:0.84rem;">${esc(i.meaning)}</p>
+            <div class="pop-analogy" style="font-size:0.8rem;"><strong>Analogy:</strong> ${esc(i.analogy)}</div>
+            <div class="pop-why" style="font-size:0.8rem;"><strong>Role in Vanic Research Layer:</strong> ${esc(i.why)}</div>
+          </div>
+        `).join('');
+      }
+
+      function openGlossary() { closePopover(); drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); renderGlossary(); setTimeout(() => gSearch.focus(), 160); }
+      function closeGlossary() { drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+      document.getElementById('open-glossary-btn').addEventListener('click', openGlossary);
+      document.getElementById('glossary-close-btn').addEventListener('click', closeGlossary);
+      backdrop.addEventListener('click', closeGlossary);
+      gSearch.addEventListener('input', renderGlossary);
+      document.querySelectorAll('#glossary-cat-filters .pill-btn').forEach(b => b.addEventListener('click', () => {
+        gCat = b.getAttribute('data-gcat');
+        document.querySelectorAll('#glossary-cat-filters .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderGlossary();
+      }));
+
+      /* =======================================================================
+         6. RENDER 6 RESEARCH TRACKS & 7-SYSTEM PRIOR ART TABLE
+         ======================================================================= */
+      let trackFilter = 'all';
+      const trackExpanded = {};
+      TRACKS.forEach(tr => { trackExpanded[tr.id] = true; });
+
+      function renderTracks() {
+        const visible = trackFilter === 'all' ? TRACKS : TRACKS.filter(tr => tr.bucket === trackFilter);
+        document.getElementById('track-count-lbl').textContent = `Showing ${visible.length} of ${TRACKS.length} tracks`;
+        const el = document.getElementById('track-list');
+
+        el.innerHTML = visible.map(tr => {
+          const open = !!trackExpanded[tr.id];
+          return `
+            <article class="card track-card ${tr.cardCls}" id="track-${tr.id}">
+              <div class="track-head" data-trtoggle="${tr.id}">
+                <div style="flex: 1; min-width: 240px;">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
+                    <span class="badge badge-neutral" style="font-family: var(--font-mono);">${tr.id}</span>
+                    <span class="badge ${tr.statusBadge}">${esc(tr.statusText)}</span>
+                  </div>
+                  <h3 class="track-title">${esc(tr.title)}</h3>
+                  <p style="font-size: 0.87rem; margin-top: 4px;">${esc(tr.subtitle)}</p>
+                </div>
+                <button type="button" class="btn btn-sm no-print">${open ? 'Collapse' : 'Expand'}</button>
+              </div>
+
+              <div class="track-body ${open ? '' : 'collapsed'}">
+                <div class="rq-box">${tr.rqHtml}</div>
+                <p style="font-size: 0.9rem; color: var(--ink-secondary);">${tr.overviewHtml}</p>
+
+                <div class="grid-2">
+                  <div class="pane">
+                    <div class="pane-lbl" style="color: var(--blue);">Protocol &amp; Experimental Design</div>
+                    <ul class="clean-list">${tr.methodItems.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+                  </div>
+                  <div class="pane">
+                    <div class="pane-lbl" style="color: var(--green);">Primary Metrics &amp; Outputs</div>
+                    <ul class="clean-list">${tr.metricsItems.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+                  </div>
+                </div>
+
+                <div class="threat-banner">${tr.threatHtml}</div>
+                <div class="gate-banner"><strong>Mandatory Evidence Gate (Before Public / SoP Claim):</strong> ${esc(tr.gatePlain)}</div>
+
+                <div class="scrutiny-box">
+                  <div class="pane-lbl" style="color: var(--purple);">Open Scrutiny Questions (For Claude, Faculty &amp; Advisors)</div>
+                  <ol class="clean-list" style="color: var(--ink);">${tr.scrutinyQuestions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-trtoggle]').forEach(head => {
+          head.addEventListener('click', (e) => {
+            if (e.target.closest('.info-trigger')) return;
+            const id = head.getAttribute('data-trtoggle');
+            trackExpanded[id] = !trackExpanded[id];
+            renderTracks();
+          });
+        });
+      }
+
+      document.querySelectorAll('#track-filters .pill-btn').forEach(b => b.addEventListener('click', () => {
+        trackFilter = b.getAttribute('data-tfilter');
+        document.querySelectorAll('#track-filters .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderTracks();
+      }));
+      document.getElementById('tracks-expand-all').addEventListener('click', () => { TRACKS.forEach(tr => { trackExpanded[tr.id] = true; }); renderTracks(); });
+      document.getElementById('tracks-collapse-all').addEventListener('click', () => { TRACKS.forEach(tr => { trackExpanded[tr.id] = false; }); renderTracks(); });
+
+      function renderPriorArt() {
+        document.getElementById('prior-art-tbody').innerHTML = PRIOR_ART.map(r => `
+          <tr>
+            <td style="color: var(--ink); font-weight: 600;">${r.sysHtml}</td>
+            <td>${esc(r.solves)}</td>
+            <td>${esc(r.caveat)}</td>
+            <td style="color: var(--ink);">${esc(r.vanic)}</td>
+          </tr>
+        `).join('');
+      }
+
+      /* =======================================================================
+         7. 3-WAY BYTE-LEVEL GUARDRAIL SIMULATOR (dadhi + atra -> dadhyatra)
+         ======================================================================= */
+      const SIM_NODES = [
+        { id: 0, title: '1. Input SLP1', sub: 'daDi + atra' },
+        { id: 1, title: '2. Raw Logits', sub: 'Model scores' },
+        { id: 2, title: '3. Alignment', sub: 'Byte vs BPE' },
+        { id: 3, title: '4. Vidyut Check', sub: 'Rule 6.1.77' },
+        { id: 4, title: '5. Rejoin Gate', sub: 'Final output' }
+      ];
+      const SIM_CANDS = [
+        { token: 'i', raw: 42, byt5: 0, bpe: 45, valid: false, note: 'Naive glue without sandhi -> invalid dadhiatra' },
+        { token: 'ya', raw: 31, byt5: 100, bpe: 38, valid: true, note: 'Valid yan-sandhi via Panini 6.1.77 (i + a -> ya)' },
+        { token: 'e', raw: 15, byt5: 0, bpe: 17, valid: false, note: 'Misapplied guna vowel rule' },
+        { token: 'A', raw: 8, byt5: 0, bpe: 0, valid: false, note: 'Hallucinated long vowel' },
+        { token: 'u', raw: 4, byt5: 0, bpe: 0, valid: false, note: 'Impossible phoneme transition' }
+      ];
+      const SIM_STEPS = [
+        { heading: 'Normalize Input to Canonical ASCII SLP1', barsNote: 'Waiting for model scores...', byt5: 'Vanic normalizes "dadhi + atra" to ASCII SLP1 ("daDi + atra"). Byte-level ByT5 assigns 1 byte per phoneme.', bpe: 'A subword LLM splits "daDi + atra" into multi-letter BPE chunks that slice across the phoneme seam.', unc: 'Input enters an unconstrained model with zero formal sandhi verification.' },
+        { heading: 'Model Proposes Raw Statistical Probabilities', barsNote: 'Raw scores before alignment or Vidyut rule checks.', byt5: 'After "daD-", the raw model slightly prefers naive "i" (42%) over valid "ya" (31%).', bpe: 'The BPE model also prefers naive "i" (42%) while mixing overlapping subword chunks across the boundary.', unc: 'Naive "i" leads at 42% with no formal verifier active.' },
+        { heading: 'Inspect Token-to-Grammar Boundary Alignment', barsNote: 'Checking whether Panini rules align cleanly with model units.', byt5: 'Exact 1-to-1 alignment: every SLP1 symbol is 1 byte, so Vidyut inspects "i + a -> y + a" cleanly.', bpe: 'Token Misalignment Risk: subword token "Diat" swallows the sandhi seam inside one indivisible chunk.', unc: 'Bypassed in Unconstrained mode.' },
+        { heading: 'Apply Vidyut Verifier (Panini 6.1.77)', barsNote: 'Raw model scores vs. verifier-filtered scores.', byt5: 'Vidyut permits only "ya" as phonologically legal. Illegal bytes drop to 0%, shifting 100% probability onto "ya".', bpe: 'Partial-token BPE masks leak invalid prefixes or require heavy custom DFA projection.', unc: 'Bypassed: all 4 illegal transitions remain open.' },
+        { heading: 'Verify Rejoin Faithfulness & Emit Output', barsNote: 'Final emitted string and rejoin check.', byt5: 'Emits "ya" -> produces "dadhyatra". Mechanical rejoin check passes 100% faithfully.', bpe: 'High fragility: BPE seam clashes cause latency spikes and broken splits.', unc: 'Emits "i" -> produces invalid "dadhiatra" (fails rejoin check).' }
+      ];
+      let simStep = 0, simMode = 'byt5', simTimer = null;
+      function stopSim() {
+        if (simTimer) {
+          clearInterval(simTimer);
+          simTimer = null;
+          document.getElementById('sim-play-btn').textContent = 'Auto-Play';
+        }
+      }
+
+      function renderSim() {
+        const s = SIM_STEPS[simStep];
+        document.querySelectorAll('#sim-mode-group .pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-smode') === simMode));
+        document.getElementById('sim-nodes-row').innerHTML = SIM_NODES.map(n => {
+          const skip = simMode === 'unconstrained' && (n.id === 2 || n.id === 3);
+          const cls = n.id === simStep ? (simMode === 'byt5' ? 'active-blue' : (simMode === 'bpe' ? 'active-amber' : 'active-rose')) : (skip ? 'bypassed' : '');
+          return `<button type="button" class="sim-node ${cls}" data-simnode="${n.id}"><div style="font-size:0.81rem;font-weight:700;">${n.title}</div><div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);margin-top:2px;">${skip ? 'Skipped' : n.sub}</div></button>`;
+        }).join('');
+        document.querySelectorAll('[data-simnode]').forEach(b => b.addEventListener('click', () => { stopSim(); simStep = Number(b.getAttribute('data-simnode')); renderSim(); }));
+
+        document.getElementById('sim-step-badge').textContent = `Step ${simStep + 1} of 5`;
+        document.getElementById('sim-step-heading').textContent = s.heading;
+        document.getElementById('sim-bars-note').textContent = s.barsNote;
+        document.getElementById('sim-explanation').textContent = simMode === 'byt5' ? s.byt5 : (simMode === 'bpe' ? s.bpe : s.unc);
+
+        const tokViz = document.getElementById('sim-token-viz');
+        const tokNote = document.getElementById('sim-token-note');
+        if (simMode === 'byt5') {
+          tokViz.innerHTML = ['d','a','D','i','+','a','t','r','a'].map((c,i) => `<span class="tok-chip ${(i===3||i===5)?'seam':'clean'}">${c}</span>`).join('');
+          tokNote.textContent = '1 byte = 1 exact SLP1 phoneme.';
+        } else if (simMode === 'bpe') {
+          tokViz.innerHTML = ['da','Diat','ra'].map((c,i) => `<span class="tok-chip ${i===1?'broken':''}">${c}</span>`).join('');
+          tokNote.textContent = 'Subword token "Diat" merges across the sandhi boundary.';
+        } else {
+          tokViz.innerHTML = ['dadhi','a','tra'].map(c => `<span class="tok-chip">${c}</span>`).join('');
+          tokNote.textContent = 'Unconstrained baseline with no verifier.';
+        }
+
+        ['byt5','bpe','unc'].forEach(k => {
+          const el = document.getElementById('sim-card-' + k);
+          const on = (k==='byt5'&&simMode==='byt5')||(k==='bpe'&&simMode==='bpe')||(k==='unc'&&simMode==='unconstrained');
+          const col = k==='byt5'?'var(--green)':(k==='bpe'?'var(--amber)':'var(--rose)');
+          el.style.border = on ? `2px solid ${col}` : '1px solid var(--border)';
+          el.style.opacity = on ? '1' : '0.52';
+        });
+
+        const showRaw = simStep >= 1, showTags = simMode !== 'unconstrained' && simStep >= 2, showMask = simMode !== 'unconstrained' && simStep >= 3;
+        document.getElementById('sim-candidates').innerHTML = SIM_CANDS.map(c => {
+          const eff = showMask ? (simMode === 'byt5' ? c.byt5 : c.bpe) : (showRaw ? c.raw : 0);
+          const cls = simStep===4&&simMode==='byt5'&&c.valid ? 'winner-good' : (simStep===4&&simMode==='bpe'&&c.token==='i' ? 'winner-amber' : (simStep===4&&simMode==='unconstrained'&&c.token==='i' ? 'winner-bad' : (showTags&&simMode==='byt5'&&!c.valid ? 'blocked' : '')));
+          const badge = showTags ? (simMode==='byt5' ? (c.valid ? '<span class="badge badge-green">ALLOWED</span>' : '<span class="badge badge-rose">BLOCKED</span>') : (c.bpe>0 ? '<span class="badge badge-amber">SEAM LEAK</span>' : '<span class="badge badge-rose">BLOCKED</span>')) : '<span class="badge badge-neutral">'+(showRaw?'Open':'Waiting')+'</span>';
+          const barCol = simMode==='byt5' ? (c.valid?'var(--green)':'var(--rose)') : (simMode==='bpe' ? 'var(--amber)' : (c.token==='i'?'var(--rose)':'var(--ink-muted)'));
+          return `<div class="candidate-item ${cls}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;">
+              <div><code style="font-weight:800;">${c.token}</code> <span style="font-size:0.79rem;color:var(--ink-secondary);">${c.note}</span></div>${badge}
+            </div>
+            <div class="bar-row"><span style="color:var(--ink-muted);">Raw</span><div class="mini-track"><div class="mini-fill" style="width:${showRaw?c.raw:0}%;background:var(--ink-muted);"></div></div><span style="text-align:right;">${showRaw?c.raw+'%':'--'}</span></div>
+            <div class="bar-row"><span style="color:${barCol};font-weight:700;">Final</span><div class="mini-track"><div class="mini-fill" style="width:${eff}%;background:${barCol};"></div></div><span style="text-align:right;font-weight:800;">${showRaw?eff+'%':'--'}</span></div>
+          </div>`;
+        }).join('');
+
+        const winEl = document.getElementById('sim-winner-label');
+        if (simStep < 4) { winEl.textContent = 'Stepping through pipeline...'; winEl.style.color = 'var(--ink-muted)'; }
+        else if (simMode === 'byt5') { winEl.textContent = 'Emitted "ya" -> dadhyatra (100% Rejoin-Faithful)'; winEl.style.color = 'var(--green)'; }
+        else if (simMode === 'bpe') { winEl.textContent = 'Hazard: Subword seam leak / unstable mask'; winEl.style.color = 'var(--amber)'; }
+        else { winEl.textContent = 'Emitted "i" -> dadhiatra (Invalid Sandhi)'; winEl.style.color = 'var(--rose)'; }
+      }
+
+      document.querySelectorAll('#sim-mode-group .pill-btn').forEach(b => b.addEventListener('click', () => { simMode = b.getAttribute('data-smode'); renderSim(); }));
+      document.getElementById('sim-prev-btn').addEventListener('click', () => { stopSim(); simStep = simStep > 0 ? simStep - 1 : 4; renderSim(); });
+      document.getElementById('sim-next-btn').addEventListener('click', () => { stopSim(); simStep = simStep < 4 ? simStep + 1 : 0; renderSim(); });
+      document.getElementById('sim-play-btn').addEventListener('click', () => {
+        if (simTimer) stopSim();
+        else {
+          document.getElementById('sim-play-btn').textContent = 'Pause';
+          simTimer = setInterval(() => { simStep = (simStep + 1) % 5; renderSim(); }, 2100);
+        }
+      });
+
+      /* =======================================================================
+         8. DUAL LIVE MARKDOWN (.md) COMPILERS
+         ======================================================================= */
+      function compileMasterMarkdown() {
+        const e = appState.evidence;
+        const val = (s, fallback) => (s && String(s).trim()) ? String(s).trim() : fallback;
+
+        const lines = [
+          `# Vanic — Research Layer Master Specification (v1.0)`,
+          ``,
+          `> **Snapshot Date:** ${val(e.manifestDate, '2026-12-08')} | **Access Model:** Open reference, gated non-commercial research access (\`corpus@vanic.org\`) | **Naming:** Vanic`,
+          ``,
+          `## 1. Platform Dependencies & Scientific Honesty Contract (Dec 8, 2026)`,
+          ``,
+          `Classical Indic NLP fails upstream before a model ever trains: un-deduplicated digitized archives inflate corpus counts, subword BPE tokenizers misalign with Sanskrit *sandhi* and *samāsa* boundaries, and standard benchmarks overlap heavily with neural pretraining corpora (both DCS and GRETIL). The **Vanic Research Layer** defines six staged tracks anchored to strict cryptographic verification, human philological adjudication, and honest prior-art boundaries.`,
+          ``,
+          `### Current Platform State & Dependencies`,
+          `1. **Strict-Format Manifest (Foundation):** \`${e.manifestStatus}\` — finishing today with the team; every downstream count, hash, and dataset release waits on this gate.`,
+          `2. **Track 0 — Canonical Corpus Audit:** \`${e.auditStatus}\` — lives inside the Research Layer; wraps within hours post-manifest so verified deduplicated numbers enter the SoP.`,
+          `3. **Dictionary & Transliteration:** Actively being built/updated on Lovable (\`${val(e.dictBenchmark, 'Track 1 benchmarks run once stabilized')}\`).`,
+          `4. **Web Architecture (Evolving):** Updated from the earlier purely static/zero-server setup; all research protocols bind to **immutable verse IDs** (\`bg-1-1\`) and **SHA-256 hashes** rather than hosting topology.`,
+          `5. **Vanic Studio (\`/studio\`) & Multi-Lineage Reader:** Active edits via Lovable; Track 3 Adjudication Mode plugs into the updated schema.`,
+          `6. **Curated Library Editions:** \`${val(e.libraryEditions, 'Subject to change with final Manifest')}\`.`,
+          ``,
+          `### Non-Negotiable Scientific Honesty Rules`,
+          `- **No pre-filled fake completions:** Unverified metrics stay \`Pending\` / \`In Progress\` / \`0\` until their verification gate passes.`,
+          `- **Exact word terminology:** Report script-native counts as **orthographic words** (distinguishing raw whitespace from punctuation-stripped lexical words) rather than ambiguous "tokens".`,
+          `- **Access & consent boundaries:** Describe access as *open reference, gated non-commercial research access* (never "Open Data"). Stream A speech status: \`${e.speechStatus}\` (never claim "consented corpus" until per-performer consent is audited).`,
+          `- **No priority hyperbole & human-only adjudication:** Never claim "first grammar-grounded Sanskrit AI". Blind annotation disagreements are adjudicated strictly by human senior philologists (zero AI adjudicators).`,
+          `- **Full overlap auditing:** Pretraining overlap audits must check **both** DCS and GRETIL / broader digitized archives.`,
+          ``,
+          `---`,
+          ``,
+          `## 2. Live Evidence Locker (Zero-Fabrication State)`,
+          ``,
+          `| Dimension | Recorded Value | Gate Status |`,
+          `| --- | --- | --- |`,
+          `| Manifest Snapshot Date | ${val(e.manifestDate, '2026-12-08')} | ${e.manifestStatus} |`,
+          `| Track 0 Canonical Audit | Granthas: ${val(e.canonicalGranthas, 'Pending')} / Verses: ${val(e.canonicalVerses, 'Pending')} / Orthographic Words: ${val(e.orthographicWords, 'Pending')} | ${e.auditStatus} |`,
+          `| Curated Library Editions | ${val(e.libraryEditions, 'Subject to final Manifest')} | Subject to Manifest |`,
+          `| Lovable Dictionary Benchmark | ${val(e.dictBenchmark, 'Pending stabilized build')} | Track 1 |`,
+          `| Croissant 1.1 & Licenses | ${e.croissantStatus} | Governance Gate |`,
+          `| Human Checked Word Splits | ${val(e.checkedSplits, '0')} (IAA: ${val(e.iaaMetrics, 'Not yet run')}) | Track 3 |`,
+          `| Stream A Speech Audio | ${e.speechStatus} | Consent Gate |`,
+          ``,
+          `---`,
+          ``,
+          `## 3. Six Research Tracks (Track 0 -> Track 5)`
+        ];
+
+        TRACKS.forEach(tr => {
+          lines.push(``);
+          lines.push(`### ${tr.title}`);
+          lines.push(`- **Stage / Gate:** ${tr.statusText}`);
+          lines.push(`- **Research Question:** ${tr.rqPlain}`);
+          lines.push(`- **Protocol & Experimental Design:**`);
+          tr.methodItems.forEach(m => lines.push(`  - ${m}`));
+          lines.push(`- **Primary Metrics & Outputs:**`);
+          tr.metricsItems.forEach(m => lines.push(`  - ${m}`));
+          lines.push(`- **Mandatory Evidence Gate:** ${tr.gatePlain}`);
+          lines.push(`- **Open Scrutiny Questions:**`);
+          tr.scrutinyQuestions.forEach((q, i) => lines.push(`  ${i + 1}. ${q}`));
+        });
+
+        lines.push(``);
+        lines.push(`---`);
+        lines.push(``);
+        lines.push(`## 4. Prior-Art Landscape & Honest Novelty Boundaries (7 Systems)`);
+        lines.push(``);
+        lines.push(`| Prior System / Study | What It Already Solves | Known Limit / Caveat | Exact Vanic Research Positioning |`);
+        lines.push(`| --- | --- | --- | --- |`);
+        PRIOR_ART.forEach(r => {
+          const cleanSys = r.sysHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          lines.push(`| ${cleanSys} | ${r.solves} | ${r.caveat} | ${r.vanic} |`);
+        });
+
+        lines.push(``);
+        lines.push(`---`);
+        lines.push(``);
+        lines.push(`## 5. Living Research Decisions & Experiment Logbook (${appState.logbook.length} Entries)`);
+        lines.push(``);
+        appState.logbook.forEach(entry => {
+          lines.push(`- **[${entry.date} | ${entry.track}] ${entry.title}:** ${entry.note}${entry.metric ? ' *(Evidence: ' + entry.metric + ')*' : ''}`);
+        });
+
+        return lines.join('\n') + '\n';
+      }
+
+      function compileSopSafeMarkdown() {
+        const e = appState.evidence;
+        const manifestDone = e.manifestStatus.includes('Verified PASS');
+        const auditDone = e.auditStatus.includes('Completed');
+        const croissantDone = e.croissantStatus.includes('Validated');
+        const speechDone = e.speechStatus.includes('Audited & Verified');
+        const splits = Number(e.checkedSplits) || 0;
+
+        const canClaim = [];
+        const avoidClaim = [];
+
+        if (manifestDone && auditDone && e.canonicalGranthas.trim() && e.orthographicWords.trim()) {
+          canClaim.push(`- **Verified Canonical Corpus Audit (as of ${e.manifestDate || 'date'}):** Vanic records SHA-256 provenance and deduplicated counts for **${e.canonicalGranthas.trim()}** canonical Granthas (**${e.canonicalVerses.trim() || '[insert verified verses]'}** verses; **${e.orthographicWords.trim()}** orthographic words), verified by an independent read-only auditor.`);
+        } else {
+          canClaim.push(`- **Strict-Format Manifest & Track 0 Audit (In Progress):** Finalizing a strict-format SHA-256 manifest with the team, immediately followed by the deterministic canonical corpus audit (Track 0) so only verified deduplicated orthographic word counts are cited.`);
+          avoidClaim.push(`- Do NOT cite old inflated totals (76.6M / 77.8M) or unverified counts until today's Manifest and Track 0 verifier pass.`);
+        }
+
+        if (e.libraryEditions.trim()) {
+          canClaim.push(`- **Curated Library Editions:** Contains ${e.libraryEditions.trim()} with per-edition review and provenance status tracked in the manifest.`);
+        } else {
+          canClaim.push(`- **Library & Workbench:** Curated library editions, multi-lineage reader, and \`/studio\` 7-tier workbench are actively updating alongside the final manifest and Lovable dictionary build.`);
+        }
+
+        if (e.dictBenchmark.trim()) {
+          canClaim.push(`- **Lexical Infrastructure Benchmark:** ${e.dictBenchmark.trim()}.`);
+        } else {
+          avoidClaim.push(`- Do NOT claim p50/p99 dictionary latency or memory savings until Track 1 benchmarks finish on the stabilized Lovable dictionary.`);
+        }
+
+        if (croissantDone) {
+          canClaim.push(`- **Metadata & Licensing:** Validated MLCommons Croissant 1.1 (W3C PROV-O) descriptor with cleared per-source licenses.`);
+        } else {
+          avoidClaim.push(`- Do NOT claim "Validated Croissant 1.1" or "License audit completed" until final Manifest + per-source license clearance passes.`);
+        }
+
+        if (splits > 0) {
+          canClaim.push(`- **Human-Adjudicated Gold Splits:** ${splits} blind double-annotated verses resolved by human senior validators (${e.iaaMetrics.trim() || 'include exact kappa/alpha + 95% CI'}).`);
+        } else {
+          avoidClaim.push(`- Do NOT claim "scholar-verified splits", "morphologically annotated corpus", or "100+ checked splits" (current honest count: 0).`);
+        }
+
+        if (speechDone) {
+          canClaim.push(`- **Stream A Speech:** Consented Sanskrit chanting audio with audited per-performer consent records.`);
+        } else {
+          canClaim.push(`- **Stream A Speech (Safe Wording):** Early collection of Sanskrit chanting audio has begun, with per-performer consent documentation currently in progress.`);
+          avoidClaim.push(`- Do NOT call Stream A a "consented speech corpus" or advertise hours as consented until per-performer consent is audited.`);
+        }
+
+        avoidClaim.push(`- Never write **"Open Data"** -> write **"open reference, gated non-commercial research access"**.`);
+        avoidClaim.push(`- Never claim **"first grammar-grounded Sanskrit AI"** (cite Sanskrit Heritage, Vidyut, and 2026 Chennai systems such as Laya).`);
+        avoidClaim.push(`- Never claim **"non-DCS = zero contamination"** -> state that pretraining overlap audits must cover **both DCS and GRETIL**.`);
+        avoidClaim.push(`- Use **"I led / I architected"** for shared team work and **"I built"** strictly for your own code.`);
+
+        return [
+          `# Vanic — Gate-Checked SoP & Pitch Safe Claims`,
+          `Generated: ${new Date().toISOString().slice(0, 10)} | Snapshot Date: ${e.manifestDate || 'Pending'}`,
+          ``,
+          `## 1. Defensible Claims You CAN Make Today`,
+          ...canClaim,
+          ``,
+          `## 2. Claims to AVOID Until Their Gate Passes`,
+          ...avoidClaim,
+          ``,
+          `## 3. Three Defensible Graduate Research Questions`,
+          `1. **Overlap & Evaluation Integrity (Track 2):** How much do reported Sanskrit segmentation and morphological tagging scores shift once evaluation sets are systematically audited for exact, n-gram, and lemma overlap against both DCS and GRETIL / broader digitized pretraining archives?`,
+          `2. **Faithful Byte-Level Neuro-Symbolic Decoding (Tracks 3-4):** Once empirical symbolic recall ceilings (Vidyut + lexicon) are measured on human-adjudicated gold verses, can byte-level ByT5-Sanskrit (1 ASCII SLP1 byte = 1 phoneme) paired with formal Paninian rejoin verification guarantee 100% rejoin-faithful splits without losing segmentation accuracy?`,
+          `3. **Contextual Multi-Lineage Commentary Supervision (Track 5):** Can parallel Advaita, Vaisnava, and Tamil commentaries serve as context-aware gloss graphs beyond global lookup (Maharaj Jul 2026 Route B) to improve compound disambiguation and power SHA-256 lineage-attributed QA with calibrated abstention?`
+        ].join('\n') + '\n';
+      }
+
+      function syncLockerInputsFromState() {
+        document.querySelectorAll('.ev-field').forEach(el => {
+          const k = el.getAttribute('data-ekey');
+          if (k in appState.evidence) el.value = appState.evidence[k];
+        });
+      }
+
+      function refreshCompiledOutputs() {
+        const masterMd = compileMasterMarkdown();
+        const sopMd = compileSopSafeMarkdown();
+        const ta1 = document.getElementById('compiled-master-md');
+        const ta2 = document.getElementById('compiled-sop-md');
+        const modalTa = document.getElementById('md-modal-ta');
+        if (ta1) ta1.value = masterMd;
+        if (ta2) ta2.value = sopMd;
+        if (modalTa) modalTa.value = masterMd;
+      }
+
+      document.querySelectorAll('.ev-field').forEach(el => {
+        const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, () => {
+          appState.evidence[el.getAttribute('data-ekey')] = el.value;
+          saveState();
+          refreshCompiledOutputs();
+        });
+      });
+
+      /* Reset Locker Confirmation Modal */
+      const resetModal = document.getElementById('reset-locker-modal');
+      function openResetModal() { resetModal.classList.add('open'); resetModal.setAttribute('aria-hidden', 'false'); }
+      function closeResetModal() { resetModal.classList.remove('open'); resetModal.setAttribute('aria-hidden', 'true'); }
+      document.getElementById('open-reset-locker-btn').addEventListener('click', openResetModal);
+      document.getElementById('reset-modal-close').addEventListener('click', closeResetModal);
+      document.getElementById('reset-modal-cancel').addEventListener('click', closeResetModal);
+      resetModal.addEventListener('click', (e) => { if (e.target === resetModal) closeResetModal(); });
+      document.getElementById('reset-modal-confirm').addEventListener('click', () => {
+        appState.evidence = defaultState().evidence;
+        saveState();
+        syncLockerInputsFromState();
+        refreshCompiledOutputs();
+        closeResetModal();
+        showToast('Evidence Locker reset to honest Pending defaults.', 'warn');
+      });
+
+      document.getElementById('copy-master-md-btn').addEventListener('click', () => copyTextSafe(compileMasterMarkdown(), 'Copied vanic-research-layer-master.md!'));
+      document.getElementById('dl-master-md-btn').addEventListener('click', () => downloadFile('vanic-research-layer-master.md', compileMasterMarkdown(), 'text/markdown;charset=utf-8'));
+      document.getElementById('copy-sop-md-btn').addEventListener('click', () => copyTextSafe(compileSopSafeMarkdown(), 'Copied vanic-sop-safe-claims.md!'));
+      document.getElementById('dl-sop-md-btn').addEventListener('click', () => downloadFile('vanic-sop-safe-claims.md', compileSopSafeMarkdown(), 'text/markdown;charset=utf-8'));
+
+      /* Share / Export .md Modal */
+      const mdModal = document.getElementById('md-modal');
+      function openMdModal() {
+        refreshCompiledOutputs();
+        mdModal.classList.add('open');
+        mdModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeMdModal() {
+        mdModal.classList.remove('open');
+        mdModal.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('open-md-modal-btn').addEventListener('click', openMdModal);
+      document.getElementById('hero-open-md-btn').addEventListener('click', openMdModal);
+      document.getElementById('md-modal-close').addEventListener('click', closeMdModal);
+      mdModal.addEventListener('click', (e) => { if (e.target === mdModal) closeMdModal(); });
+      document.getElementById('md-modal-copy').addEventListener('click', () => copyTextSafe(compileMasterMarkdown(), 'Copied full Master .md to clipboard!'));
+      document.getElementById('md-modal-download').addEventListener('click', () => downloadFile('vanic-research-layer-master.md', compileMasterMarkdown(), 'text/markdown;charset=utf-8'));
+
+      /* =======================================================================
+         9. LIVING RESEARCH LOGBOOK & JSON BACKUP / IMPORT
+         ======================================================================= */
+      function renderLogbook() {
+        document.getElementById('log-count-badge').textContent = `${appState.logbook.length} Logged ${appState.logbook.length === 1 ? 'Entry' : 'Entries'}`;
+        const list = document.getElementById('log-list');
+        list.innerHTML = appState.logbook.map(e => `
+          <div class="log-entry">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">${esc(e.date)}</span>
+                <span class="badge badge-teal">${esc(e.track)}</span>
+                ${e.metric ? `<span class="badge badge-blue">${esc(e.metric)}</span>` : ''}
+              </div>
+              <button type="button" class="btn btn-sm log-del-btn no-print" data-ldel="${esc(e.id)}" style="padding:3px 9px;min-height:27px;font-size:0.72rem;">Delete</button>
+            </div>
+            <h4 style="font-size:0.95rem;">${esc(e.title)}</h4>
+            <p style="font-size:0.85rem;">${esc(e.note)}</p>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.log-del-btn').forEach(b => b.addEventListener('click', () => {
+          appState.logbook = appState.logbook.filter(x => x.id !== b.getAttribute('data-ldel'));
+          saveState();
+          renderLogbook();
+          refreshCompiledOutputs();
+          showToast('Removed logbook entry.', '');
+        }));
+      }
+
+      document.getElementById('log-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tEl = document.getElementById('log-title');
+        const trEl = document.getElementById('log-track');
+        const mEl = document.getElementById('log-metric');
+        const nEl = document.getElementById('log-note');
+        if (!tEl.value.trim() || !nEl.value.trim()) return;
+        appState.logbook.unshift({
+          id: 'rlog_' + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          track: trEl.value,
+          metric: mEl.value.trim(),
+          title: tEl.value.trim(),
+          note: nEl.value.trim()
+        });
+        saveState();
+        tEl.value = ''; mEl.value = ''; nEl.value = '';
+        renderLogbook();
+        refreshCompiledOutputs();
+        showToast('Added entry to Research Logbook.', 'success');
+      });
+
+      document.getElementById('restore-log-btn').addEventListener('click', () => {
+        appState.logbook = SEED_LOGS.map(x => ({ ...x }));
+        saveState();
+        renderLogbook();
+        refreshCompiledOutputs();
+        showToast('Restored seed research log entries.', '');
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const payload = {
+          project: 'Vanic',
+          document: 'Vanic — Research Layer Master Specification (v1.0)',
+          exportedAt: new Date().toISOString(),
+          storageKey: STORAGE_KEY,
+          state: appState,
+          masterMarkdown: compileMasterMarkdown(),
+          sopSafeClaimsMarkdown: compileSopSafeMarkdown()
+        };
+        downloadFile('vanic-research-layer-master-backup.json', JSON.stringify(payload, null, 2), 'application/json');
+      });
+
+      const importInput = document.getElementById('import-json-file');
+      document.getElementById('import-json-btn').addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const st = parsed.state || parsed;
+            if (st.evidence) appState.evidence = { ...defaultState().evidence, ...st.evidence };
+            if (Array.isArray(st.logbook)) appState.logbook = st.logbook;
+            saveState();
+            syncLockerInputsFromState();
+            renderLogbook();
+            refreshCompiledOutputs();
+            showToast('Imported JSON backup successfully.', 'success');
+          } catch (err) {
+            showToast('Invalid JSON backup file.', 'warn');
+          }
+          importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePopover();
+          closeGlossary();
+          closeMdModal();
+          closeResetModal();
+        }
+      });
+
+      /* Initial Render */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderTracks();
+        renderPriorArt();
+        renderSim();
+        syncLockerInputsFromState();
+        renderLogbook();
+        refreshCompiledOutputs();
+      });
+    })();
+  </script>
+</body>
+</html>
