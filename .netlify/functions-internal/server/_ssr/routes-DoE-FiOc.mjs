@@ -87,7 +87,7 @@ var editorialBody = `
 
       <!-- Identity-Focused Introduction -->
       <p class="mt-6 text-base sm:text-[1.05rem] text-[var(--text-secondary)] leading-[1.78]">
-        Kirtivardhan is a software engineer and an independent researcher working across machine learning optimization methods and, and natural language processing, primarily around low-resourced languages. His research explores the intersection of formal linguistic structure and statistical learning, building grounded, interpretable NLP systems beyond standard high-resource corpora.
+        Kirtivardhan is a software engineer and an independent researcher working across machine learning optimization methods and, natural language processing, primarily around low-resource languages. His research explores the intersection of formal linguistic structure and statistical learning, building grounded, interpretable NLP systems beyond standard high-resource corpora.
       </p>
 
       <!-- 5 Hero Action Buttons -->
@@ -130,7 +130,7 @@ var editorialBody = `
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
                 <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
-                  Vanic · Classical Indic Computational Philology Platform
+                  Vanic · Classical Indic Computational Philology research initiative
                 </h3>
                 <p class="text-sm text-[var(--text-muted)] mt-0.5">
                   Founder &amp; Lead Architect · Sept. 2025 – Present
@@ -205,7 +205,7 @@ var editorialBody = `
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte LLP · Developer I
+              Deloitte LLP · Developer
             </h3>
             <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>
