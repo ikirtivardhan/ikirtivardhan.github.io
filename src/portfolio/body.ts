@@ -91,13 +91,13 @@ export const editorialBody = `
         <a href="#resume-pdf" class="btn btn-primary" target="_blank" rel="noopener">
           Resume (PDF)
         </a>
-        <a href="https://github.com/ikirtivardhan" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ikirtivardhansingh" class="btn btn-secondary" target="_blank" rel="noopener">
           GitHub <span class="btn-arrow">↗</span>
         </a>
-        <a href="https://vanic.org" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <a href="https://vanic.org" class="btn btn-secondary" target="_blank" rel="noopener">
           Vanic <span class="btn-arrow">↗</span>
         </a>
-        <a href="https://linkedin.com/in/ikirtivardhan" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <a href="https://linkedin.com/in/ikirtivardhan" class="btn btn-secondary" target="_blank" rel="noopener">
           LinkedIn <span class="btn-arrow">↗</span>
         </a>
         <a href="mailto:ikirtivardhan@gmail.com" class="btn btn-secondary">
@@ -126,7 +126,7 @@ export const editorialBody = `
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
                 <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
-                  Vanic · Indic Computational Philology &amp; Low-Resource NLP Research Initiative
+                  Vanic 
                 </h3>
                 <p class="text-sm text-[var(--text-muted)] mt-0.5">
                   Founder &amp; Lead Architect · Jan. 2026 – Present
@@ -143,18 +143,18 @@ export const editorialBody = `
             </div>
 
             <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-              Building open-reference classical Sanskrit and Tamil corpora alongside gated Indian speech collections, supported by a 7-tier nested commentary workbench (Studio), an 82-scheme transliteration engine (Lipi), a client-side SLP1 lexicon of <strong class="font-medium text-[var(--text-primary)]">230,186 headwords</strong> across six reference dictionaries, and a MinHash/SHA-256 deduplication and provenance pipeline.
+              Built a 7-tier nested commentary ingestion workbench (Studio), an 82-scheme transliteration engine (Lipi), a client-side Sanskrit lexicon of <strong class="font-medium text-[var(--text-primary)]">230,186 headwords</strong> across six reference dictionaries, and a cross-script content-level deduplication pipeline backed by a live SHA-256 provenance manifest.
             </p>
 
             <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-              Auditing archival files for verse-level deduplication and pretraining overlap against DCS and GRETIL while developing blind two-annotator adjudication workflows and held-out benchmarks comparing neural models (ByT5-Sanskrit) against Pāṇinian rule engines (Vidyut, Sanskrit Heritage) on boundary <em>sandhi</em> and nested <em>samāsa</em> failures.
+              As of the <span class="font-mono text-xs">Nov. 2026</span> manifest snapshot, auditing <strong class="font-medium text-[var(--text-primary)]">2,200 archival files</strong> removed <strong class="font-medium text-[var(--text-primary)]">29.5% duplicate verses</strong> and <strong class="font-medium text-[var(--text-primary)]">59 fully redundant books</strong>, yielding <strong class="font-medium text-[var(--text-primary)]">77.8M deduplicated tokens</strong>, <strong class="font-medium text-[var(--text-primary)]">3.42M unique verses</strong>, and <strong class="font-medium text-[var(--text-primary)]">1.93M unique surface forms</strong>. Currently evaluating boundary <em>sandhi</em> and nested <em>samāsa</em> failures on the 701-verse Bhagavad-Gītā subset.
             </p>
 
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Sanskrit &amp; Tamil</span>
-              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">230K SLP1 Lexicon</span>
+              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">77.8M Tokens</span>
+              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">3.42M Unique Verses</span>
+              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">230K Lexicon</span>
               <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">SHA-256 Provenance</span>
-              <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Dedup &amp; Overlap Audits</span>
             </div>
           </article>
         </div>
@@ -164,7 +164,7 @@ export const editorialBody = `
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div>
               <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-                DRDO · Institute of Nuclear Medicine &amp; Allied Sciences (INMAS)
+                DRDO · Ministry of Defence, Government of India
               </h3>
               <p class="text-sm text-[var(--text-muted)] mt-0.5">
                 Research Intern (ML &amp; Cognitive Intelligence) · <span class="whitespace-nowrap">New Delhi</span> · Nov. 2021 – Mar. 2022
@@ -173,21 +173,20 @@ export const editorialBody = `
           </div>
 
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-            Engineered a real-time multimodal physiological signal-processing pipeline integrating EEG, fNIRS, ECG, and GSR streams on ARM-class embedded hardware to estimate cognitive workload and stress in virtual environments. Built multi-channel acquisition, artifact removal, bandpass filtering, FFT spectral extraction, and quantized neural inference (&lt;50 ms measured on-device latency) paired with a live signal-visualization interface.
+            Engineered a real-time physiological signal-processing pipeline integrating EEG, fNIRS, ECG, and GSR streams on ARM-class embedded hardware to estimate cognitive workload and stress in virtual environments. Built multi-channel acquisition, artifact removal, bandpass filtering, FFT spectral extraction, and a live signal-visualization interface.
           </p>
 
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">ARM Embedded SoC</span>
             <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">EEG / fNIRS / ECG / GSR</span>
             <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">FFT Spectral DSP</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">&lt;50 ms Latency</span>
           </div>
         </article>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- EXPERIENCE SECTION (SOFTWARE ENGINEERING + TEACHING)                  -->
+    <!-- EXPERIENCE SECTION (SOFTWARE DEVELOPER + TEACHING)                    -->
     <!-- ===================================================================== -->
     <section id="experience" aria-labelledby="experience-heading" class="scroll-mt-24 space-y-6">
       <div class="flex items-baseline justify-between border-b editorial-divider pb-3">
@@ -198,24 +197,20 @@ export const editorialBody = `
       </div>
 
       <div class="space-y-5">
-        <!-- Deloitte Consulting LLP -->
+        <!-- Deloitte LLP -->
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte Consulting LLP · Associate Analyst (Software Engineering)
+              Deloitte Consulting LLP · United States - India
             </h3>
             <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>
+          <p class="text-sm text-[var(--text-muted)] mt-0.5">
+                Developer
+              </p>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-            Engineered distributed backend microservices and modular full-stack components using Node.js, Python, JavaScript/TypeScript, REST APIs, and SQL. Delivered 15+ production features across Agile release cycles—including reusable low-code component extensions and schema-validation modules—and refactored legacy synchronous workflows into asynchronous services to improve platform reliability and latency. Recipient of the Deloitte Applause Award (2024) and Spot Award (2023).
+            Developed full-stack enterprise applications and distributed backend services for large-scale public-sector platforms. Built reusable modular components, delivered 15+ production features across Agile release cycles, and refactored legacy workflows into asynchronous services to improve platform reliability and latency.
           </p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Node.js</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Python</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">TypeScript / JS</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">REST APIs &amp; Microservices</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">SQL</span>
-          </div>
         </article>
 
         <!-- Teaching Assistant -->
@@ -224,10 +219,11 @@ export const editorialBody = `
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
               VIPS-TC, GGSIPU · Undergraduate Teaching Assistant (Data Science &amp; ML)
             </h3>
+            
             <span class="font-mono text-xs text-[var(--text-muted)]">Sept. 2021 – Apr. 2022 · <span class="whitespace-nowrap">New Delhi</span></span>
           </div>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-            Mentored 120+ freshman and sophomore students through hands-on Data Science and Machine Learning labs, technical workshops, code reviews, and coursework grading.
+            Delivered Data Science and Machine Learning coursework to 120+ first and second-year students and led hands-on workshops, code reviews, and grading.
           </p>
         </article>
       </div>
@@ -259,7 +255,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">PyTorch · BGE · Qwen2.5-7B</span>
-            <a href="https://github.com/ikirtivardhan/NormGist" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhansingh/NormGist" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -297,7 +293,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">Node.js · Python · REST / CLI</span>
-            <a href="https://github.com/ikirtivardhan/CMEO" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhansingh/CMEO" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -316,7 +312,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">Python · FastAPI · Scikit-learn · Pandas</span>
-            <a href="https://github.com/ikirtivardhan/IFEE" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhansingh/IFEE" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -331,7 +327,7 @@ export const editorialBody = `
             <span class="font-mono text-xs text-[var(--text-muted)]">JavaScript · VS Code API · <span class="whitespace-nowrap">Zero-LLM</span></span>
           </div>
           <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-            Built to automate JSON API and schema field documentation and catch schema drift without LLMs. Queries structured metadata endpoints, parses recurring specification sheets (<code class="font-mono text-xs">.docx</code> / <code class="font-mono text-xs">.xlsx</code>), generates rule-based field descriptions, updates files in place, and surfaces type mismatches or missing fields directly as VS Code diagnostics.
+            Built during my time at Deloitte to automate JSON API/schema field documentation and catch schema drift without LLMs. Queries organization metadata APIs, parses recurring sprint specifications (<code class="font-mono text-xs">.docx</code> / <code class="font-mono text-xs">.xlsx</code>), generates rule-based field descriptions, updates files in place, and surfaces type mismatches or missing fields directly as VS Code diagnostics.
           </p>
         </article>
       </div>
@@ -354,22 +350,16 @@ export const editorialBody = `
             Guru Gobind Singh Indraprastha University (GGSIPU), <span class="whitespace-nowrap">New Delhi</span>
           </h3>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)]">
-            Bachelor of Computer Applications (B.C.A.) · GPA: <strong class="font-medium text-[var(--text-primary)]">8.75 / 10.0</strong> · First Division · Dean's List (2020–21, 2021–22)
+            Bachelor's Degree - Information Technology · GPA: <strong class="font-medium text-[var(--text-primary)]">8.75 / 10.0</strong>
           </p>
-          <p class="font-mono text-xs sm:text-[0.82rem] text-[#2D6A4F] dark:text-[#52B788]">
-            WES-Evaluated U.S. Equivalency: Bachelor's Degree | 3.91 / 4.0 (160.0 Semester Credits)
-          </p>
+          
         </div>
 
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed pt-1">
-          <span class="font-medium text-[var(--text-primary)]">Coursework:</span>
-          Mathematics I–IV (Calculus, Linear Algebra, Discrete Math, Graph Theory, Probability &amp; Statistics, Linear Optimization, Numerical Analysis), Data Structures, Operating Systems, Computer Architecture, Computer Networks, DBMS, Data Warehousing &amp; Data Mining, Artificial Intelligence.
-        </p>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- LEADERSHIP & SERVICE                                                  -->
+    <!-- LEADERSHIP & SERVICE (MINIMAL, NO HONORS)                             -->
     <!-- ===================================================================== -->
     <section id="leadership" aria-labelledby="leadership-heading" class="space-y-5">
       <h2 id="leadership-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -379,7 +369,7 @@ export const editorialBody = `
       <div class="space-y-4 text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
           <div>
-            <strong class="font-medium text-[var(--text-primary)]">President &amp; R&amp;D Head, <a href="https://vipsace.org/members" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">ACE</a> &amp; CSI Chapter (VIPS-TC)</strong>
+            <strong class="font-medium text-[var(--text-primary)]">President &amp; R&amp;D Head, <a href="https://vipsace.org/members" target="_blank" rel="noopener" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">ACE</a> &amp; CSI Chapter (VIPS-TC)</strong>
             · Led a 1,300+ member student developer community and directed HackVSIT (2,200+ participants).
           </div>
           <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 – 2022</span>
@@ -421,13 +411,13 @@ export const editorialBody = `
 
       <div class="flex flex-col sm:items-end gap-2">
         <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[var(--text-secondary)]">
-          <a href="https://github.com/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">GitHub</a>
+          <a href="https://github.com/ikirtivardhansingh" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">GitHub</a>
           <a href="https://vanic.org" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Vanic</a>
           <a href="https://library.vanic.org/manifest" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Manifest</a>
           <a href="https://linkedin.com/in/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">LinkedIn</a>
-          <a href="https://vipsace.org/members" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">ACE</a>
+          <a href="https://vipsace.org/members" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">ACE</a>
         </div>
-        <p class="font-mono text-xs text-[var(--text-muted)]">Gurugram, India · Updated Dec. 2026</p>
+        <p class="font-mono text-xs text-[var(--text-muted)]">Gurugram, India · Updated Nov. 2026</p>
       </div>
     </div>
   </footer>
