@@ -129,7 +129,7 @@ export const editorialBody = `
                   Vanic · Indic Computational Philology &amp; Low-Resource NLP Research Initiative
                 </h3>
                 <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                  Founder &amp; Lead Architect · Jan. 2026 - Present
+                  Founder &amp; Lead Architect · Jan. 2026 – Present
                 </p>
               </div>
               <div class="flex items-center gap-3 text-xs font-mono shrink-0 pt-0.5">
@@ -159,30 +159,6 @@ export const editorialBody = `
           </article>
         </div>
 
-        <!-- CLINICAL HALLUCINATION MANUSCRIPT -->
-        <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-                LLM Hallucination in Medical Documentation
-              </h3>
-              <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                Co-Author (with Prakhar Yadav, Samara State Medical University) · Sept. 2025 - Present · In Preparation
-              </p>
-            </div>
-          </div>
-
-          <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-            Analyzing structural failure modes and underlying causes of hallucination when large language models generate or summarize clinical documentation.
-          </p>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Clinical NLP</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Hallucination Analysis</span>
-            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Manuscript in Preparation</span>
-          </div>
-        </article>
-
         <!-- DRDO · INMAS -->
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -191,7 +167,7 @@ export const editorialBody = `
                 DRDO · Institute of Nuclear Medicine &amp; Allied Sciences (INMAS)
               </h3>
               <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                Research Intern (ML &amp; Cognitive Intelligence) · <span class="whitespace-nowrap">New Delhi</span> · Nov. 2021 - Mar. 2022
+                Research Intern (ML &amp; Cognitive Intelligence) · <span class="whitespace-nowrap">New Delhi</span> · Nov. 2021 – Mar. 2022
               </p>
             </div>
           </div>
@@ -226,13 +202,20 @@ export const editorialBody = `
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte Consulting LLP · Developer
+              Deloitte Consulting LLP · Associate Analyst (Software Engineering)
             </h3>
-            <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 - Sept. 2025 · Mumbai, India</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
-            Developed backend microservices and modular full-stack components for U.S. state and municipal public-sector platforms across child welfare, healthcare, and public procurement. Contributed 15+ production features across Agile release cycles on Kreator—including prompt-based component extensions used across state programs such as CWS-CARES—and received the Deloitte Applause Award (2024) and Spot Award (2023).
+            Engineered distributed backend microservices and modular full-stack components using Node.js, Python, JavaScript/TypeScript, REST APIs, and SQL. Delivered 15+ production features across Agile release cycles—including reusable low-code component extensions and schema-validation modules—and refactored legacy synchronous workflows into asynchronous services to improve platform reliability and latency. Recipient of the Deloitte Applause Award (2024) and Spot Award (2023).
           </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Node.js</span>
+            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">Python</span>
+            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">TypeScript / JS</span>
+            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">REST APIs &amp; Microservices</span>
+            <span class="editorial-tag font-mono text-[11px] px-2.5 py-1 rounded-lg">SQL</span>
+          </div>
         </article>
 
         <!-- Teaching Assistant -->
@@ -241,7 +224,7 @@ export const editorialBody = `
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
               VIPS-TC, GGSIPU · Undergraduate Teaching Assistant (Data Science &amp; ML)
             </h3>
-            <span class="font-mono text-xs text-[var(--text-muted)]">Sept. 2021 - Apr. 2022 · <span class="whitespace-nowrap">New Delhi</span></span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">Sept. 2021 – Apr. 2022 · <span class="whitespace-nowrap">New Delhi</span></span>
           </div>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
             Mentored 120+ freshman and sophomore students through hands-on Data Science and Machine Learning labs, technical workshops, code reviews, and coursework grading.
@@ -251,12 +234,12 @@ export const editorialBody = `
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PROJECTS SECTION                                             -->
+    <!-- SELECTED PROJECTS SECTION                                             -->
     <!-- ===================================================================== -->
     <section id="projects" aria-labelledby="projects-heading" class="scroll-mt-24 space-y-6">
       <div class="flex items-baseline justify-between border-b editorial-divider pb-3">
         <h2 id="projects-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-          Projects
+          Selected Projects
         </h2>
         <span class="font-mono text-xs text-[var(--text-muted)]">Full-stack, Benchmarks, Robotics &amp; ML Systems</span>
       </div>
@@ -363,7 +346,7 @@ export const editorialBody = `
           <h2 id="education-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
             Education
           </h2>
-          <span class="font-mono text-xs text-[var(--text-muted)]">2019 - 2022</span>
+          <span class="font-mono text-xs text-[var(--text-muted)]">2019 – 2022</span>
         </div>
 
         <div class="space-y-1.5">
@@ -371,12 +354,16 @@ export const editorialBody = `
             Guru Gobind Singh Indraprastha University (GGSIPU), <span class="whitespace-nowrap">New Delhi</span>
           </h3>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)]">
-            Bachelor of Computer Applications (B.C.A.) · GPA: <strong class="font-medium text-[var(--text-primary)]">8.75 / 10.0</strong> · First Division · Dean's List (2020-21, 2021-22)
+            Bachelor of Computer Applications (B.C.A.) · GPA: <strong class="font-medium text-[var(--text-primary)]">8.75 / 10.0</strong> · First Division · Dean's List (2020–21, 2021–22)
           </p>
-          
+          <p class="font-mono text-xs sm:text-[0.82rem] text-[#2D6A4F] dark:text-[#52B788]">
+            WES-Evaluated U.S. Equivalency: Bachelor's Degree | 3.91 / 4.0 (160.0 Semester Credits)
+          </p>
         </div>
 
         <p class="text-sm text-[var(--text-secondary)] leading-relaxed pt-1">
+          <span class="font-medium text-[var(--text-primary)]">Coursework:</span>
+          Mathematics I–IV (Calculus, Linear Algebra, Discrete Math, Graph Theory, Probability &amp; Statistics, Linear Optimization, Numerical Analysis), Data Structures, Operating Systems, Computer Architecture, Computer Networks, DBMS, Data Warehousing &amp; Data Mining, Artificial Intelligence.
         </p>
       </div>
     </section>
@@ -395,7 +382,7 @@ export const editorialBody = `
             <strong class="font-medium text-[var(--text-primary)]">President &amp; R&amp;D Head, <a href="https://vipsace.org/members" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">ACE</a> &amp; CSI Chapter (VIPS-TC)</strong>
             · Led a 1,300+ member student developer community and directed HackVSIT (2,200+ participants).
           </div>
-          <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 - 2022</span>
+          <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 – 2022</span>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -403,7 +390,7 @@ export const editorialBody = `
             <strong class="font-medium text-[var(--text-primary)]">Teaching Volunteer, National Service Scheme (NSS)</strong>
             · Taught foundational subjects to primary and elementary students from underserved communities in Delhi.
           </div>
-          <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 - 2021</span>
+          <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 – 2021</span>
         </div>
       </div>
     </section>
