@@ -22,6 +22,16 @@ export default defineConfig(({ command }) => ({
           serverDir: "dist/server",
           publicDir: "dist/client",
         },
+        hooks: {
+          async compiled(nitro) {
+            const fs = await import("node:fs/promises");
+            const path = await import("node:path");
+            await fs.writeFile(
+              path.resolve(nitro.options.output.serverDir, "server.js"),
+              'export * from "./_ssr/ssr.mjs";\nexport { default } from "./_ssr/ssr.mjs";\n'
+            );
+          },
+        },
       }),
     viteReact(),
   ].filter(Boolean),
