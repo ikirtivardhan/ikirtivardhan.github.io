@@ -197,17 +197,19 @@ export const editorialBody = `
       </div>
 
       <div class="space-y-5">
-        <!-- Deloitte LLP -->
+               <!-- Deloitte LLP -->
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte Consulting LLP · United States - India
-            </h3>
-            <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
-          </div>
-          <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                Developer
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
+                Deloitte Consulting LLP · United States - India
+              </h3>
+              <p class="text-sm text-[var(--text-muted)] mt-0.5">
+                Developer · Mumbai, India · Dec. 2022 – Sept. 2025
               </p>
+            </div>
+          </div>
+
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
             Developed full-stack enterprise applications and distributed backend services for large-scale public-sector platforms. Built reusable modular components, delivered 15+ production features across Agile release cycles, and refactored legacy workflows into asynchronous services to improve platform reliability and latency.
           </p>
@@ -327,11 +329,15 @@ export const editorialBody = `
             <span class="font-mono text-xs text-[var(--text-muted)]">JavaScript · VS Code API · <span class="whitespace-nowrap">Zero-LLM</span></span>
           </div>
           <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-            Built during my time at Deloitte to automate JSON API/schema field documentation and catch schema drift without LLMs. Queries organization metadata APIs, parses recurring sprint specifications (<code class="font-mono text-xs">.docx</code> / <code class="font-mono text-xs">.xlsx</code>), generates rule-based field descriptions, updates files in place, and surfaces type mismatches or missing fields directly as VS Code diagnostics.
+                       Built during my time at Deloitte to automate JSON API/schema field documentation and catch schema drift without LLMs. Queries organization metadata APIs, parses recurring sprint specifications (<code class="font-mono text-xs">.docx</code> / <code class="font-mono text-xs">.xlsx</code>), generates rule-based field descriptions, updates files in place, and surfaces type mismatches or missing fields directly as VS Code diagnostics.
           </p>
         </article>
       </div>
+      <p class="text-sm text-[var(--text-muted)]">
+        <a href="https://github.com/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] hover:underline transition-colors">View more on Github</a>
+      </p>
     </section>
+
 
     <!-- ===================================================================== -->
     <!-- ACADEMIC FOUNDATION (UNBOXED ON PARCHMENT CANVAS)                     -->
