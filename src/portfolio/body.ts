@@ -61,12 +61,12 @@ export const editorialBody = `
 
   <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-20 sm:space-y-24">
 
-      <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
     <!-- HERO SECTION                                                          -->
     <!-- ===================================================================== -->
     <section aria-labelledby="hero-name" class="max-w-3xl">
-      <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6 sm:gap-8">
-        <div class="flex-1">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6">
+        <div>
           <!-- Location Eyebrow in Editorial Forest Green -->
           <div class="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-wide uppercase text-[#2D6A4F] dark:text-[#52B788] mb-3.5">
             <span class="w-2 h-2 rounded-full bg-[#2D6A4F] dark:bg-[#52B788]"></span>
@@ -84,18 +84,34 @@ export const editorialBody = `
           </p>
         </div>
 
-               <!-- Transparent Profile Portrait with Organic Silhouette Shadow -->
-        <div class="shrink-0">
+        <!-- Transparent Profile Portrait (links to GitHub) -->
+        <a
+          href="https://github.com/ikirtivardhan"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Kirtivardhan Singh on GitHub"
+          class="shrink-0 block group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#23414D] dark:focus-visible:ring-[#7EB8CC] rounded-xl"
+        >
+          <!-- Light Mode: Black artwork -->
           <img
             src="/portrait.png"
             alt="Kirtivardhan Singh"
             width="128"
             height="128"
-            class="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_10px_18px_rgba(35,65,77,0.14)] dark:drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.02]"
+            class="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_10px_18px_rgba(35,65,77,0.14)] transition-all duration-200 group-hover:scale-105 group-hover:drop-shadow-[0_14px_24px_rgba(35,65,77,0.22)] cursor-pointer block dark:hidden"
             loading="eager"
           />
-        </div>
 
+          <!-- Dark Mode: White artwork -->
+          <img
+            src="/portrait-dark.png"
+            alt="Kirtivardhan Singh"
+            width="128"
+            height="128"
+            class="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)] transition-all duration-200 group-hover:scale-105 group-hover:drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] cursor-pointer hidden dark:block"
+            loading="eager"
+          />
+        </a>
       </div>
 
       <!-- Identity-Focused Introduction -->
@@ -122,6 +138,7 @@ export const editorialBody = `
         </a>
       </div>
     </section>
+
  
   <!-- ===================================================================== -->
     <!-- RESEARCH SECTION                                                      -->
@@ -274,7 +291,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">PyTorch · BGE · Qwen2.5-7B</span>
-            <a href="https://github.com/ikirtivardhansingh/NormGist" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhan/NormGist" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -312,7 +329,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">Node.js · Python · REST / CLI</span>
-            <a href="https://github.com/ikirtivardhansingh/CMEO" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhan/CMEO" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -331,7 +348,7 @@ export const editorialBody = `
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
             <span class="text-[var(--text-muted)]">Python · FastAPI · Scikit-learn · Pandas</span>
-            <a href="https://github.com/ikirtivardhansingh/IFEE" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
+            <a href="https://github.com/ikirtivardhan/IFEE" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
@@ -434,7 +451,7 @@ export const editorialBody = `
 
       <div class="flex flex-col sm:items-end gap-2">
         <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[var(--text-secondary)]">
-          <a href="https://github.com/ikirtivardhansingh" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">GitHub</a>
+          <a href="https://github.com/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">GitHub</a>
           <a href="https://vanic.org" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Vanic</a>
           <a href="https://library.vanic.org/manifest" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Manifest</a>
           <a href="https://linkedin.com/in/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">LinkedIn</a>
