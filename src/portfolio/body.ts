@@ -65,8 +65,64 @@ export const editorialBody = `
     <!-- HERO SECTION                                                          -->
     <!-- ===================================================================== -->
     <section aria-labelledby="hero-name" class="max-w-3xl">
-      <!-- Location Eyebrow in Editorial Forest Green -->
-      <div class="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-wide uppercase text-[#2D6A4F] dark:text-[#52B788] mb-3.5">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6 sm:gap-8">
+        <div class="flex-1">
+          <!-- Location Eyebrow in Editorial Forest Green -->
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-wide uppercase text-[#2D6A4F] dark:text-[#52B788] mb-3.5">
+            <span class="w-2 h-2 rounded-full bg-[#2D6A4F] dark:bg-[#52B788]"></span>
+            <span>Gurugram, India</span>
+          </div>
+
+          <!-- Display Name -->
+          <h1 id="hero-name" class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary)] leading-[1.12]">
+            Kirtivardhan Singh
+          </h1>
+
+          <!-- Italicized Subtitle -->
+          <p class="mt-2.5 font-serif italic text-lg sm:text-xl text-[var(--text-secondary)]">
+            Software Engineering · Natural Language Processing · Computational Philology
+          </p>
+        </div>
+
+                <!-- Transparent Profile Portrait with Organic Silhouette Shadow -->
+        <div class="shrink-0">
+          <img
+            src="/portrait.png"
+            alt="Kirtivardhan Singh"
+            width="128"
+            height="128"
+            class="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_10px_18px_rgba(35,65,77,0.14)] dark:drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.02]"
+            loading="eager"
+          />
+        </div>
+
+      </div>
+
+      <!-- Identity-Focused Introduction -->
+      <p class="mt-6 text-base sm:text-[1.05rem] text-[var(--text-secondary)] leading-[1.78]">
+        Kirtivardhan is a software engineer and independent researcher working across machine learning systems and natural language processing, with a focus on low-resource, morphologically rich languages. His research examines how data integrity, formal linguistic structure, and verifiable evaluation can make neural language models more reliable beyond high-resource corpora.
+      </p>
+
+      <!-- 5 Hero Action Buttons -->
+      <div class="hero-actions">
+        <a href="#resume-pdf" class="btn btn-primary" target="_blank" rel="noopener">
+          Resume (PDF)
+        </a>
+        <a href="https://github.com/ikirtivardhansingh" class="btn btn-secondary" target="_blank" rel="noopener">
+          GitHub <span class="btn-arrow">↗</span>
+        </a>
+        <a href="https://vanic.org" class="btn btn-secondary" target="_blank" rel="noopener">
+          Vanic <span class="btn-arrow">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/ikirtivardhan" class="btn btn-secondary" target="_blank" rel="noopener">
+          LinkedIn <span class="btn-arrow">↗</span>
+        </a>
+        <a href="mailto:ikirtivardhan@gmail.com" class="btn btn-secondary">
+          Email
+        </a>
+      </div>
+    </section>
+
         <span class="w-2 h-2 rounded-full bg-[#2D6A4F] dark:bg-[#52B788]"></span>
         <span>Gurugram, India</span>
       </div>
