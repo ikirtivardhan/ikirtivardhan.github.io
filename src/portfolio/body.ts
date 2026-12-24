@@ -61,7 +61,7 @@ export const editorialBody = `
 
   <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-20 sm:space-y-24">
 
-    <!-- ===================================================================== -->
+      <!-- ===================================================================== -->
     <!-- HERO SECTION                                                          -->
     <!-- ===================================================================== -->
     <section aria-labelledby="hero-name" class="max-w-3xl">
@@ -84,7 +84,7 @@ export const editorialBody = `
           </p>
         </div>
 
-                <!-- Transparent Profile Portrait with Organic Silhouette Shadow -->
+               <!-- Transparent Profile Portrait with Organic Silhouette Shadow -->
         <div class="shrink-0">
           <img
             src="/portrait.png"
@@ -122,47 +122,8 @@ export const editorialBody = `
         </a>
       </div>
     </section>
-
-        <span class="w-2 h-2 rounded-full bg-[#2D6A4F] dark:bg-[#52B788]"></span>
-        <span>Gurugram, India</span>
-      </div>
-
-      <!-- Display Name -->
-      <h1 id="hero-name" class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary)] leading-[1.12]">
-        Kirtivardhan Singh
-      </h1>
-
-      <!-- Italicized Subtitle -->
-      <p class="mt-2.5 font-serif italic text-lg sm:text-xl text-[var(--text-secondary)]">
-        Software Engineering · Natural Language Processing · Computational Philology
-      </p>
-
-      <!-- Identity-Focused Introduction -->
-      <p class="mt-6 text-base sm:text-[1.05rem] text-[var(--text-secondary)] leading-[1.78]">
-        Kirtivardhan is a software engineer and independent researcher working across machine learning systems and natural language processing, with a focus on low-resource, morphologically rich languages. His research examines how data integrity, formal linguistic structure, and verifiable evaluation can make neural language models more reliable beyond high-resource corpora.
-      </p>
-
-      <!-- 5 Hero Action Buttons -->
-      <div class="hero-actions">
-        <a href="#resume-pdf" class="btn btn-primary" target="_blank" rel="noopener">
-          Resume (PDF)
-        </a>
-        <a href="https://github.com/ikirtivardhansingh" class="btn btn-secondary" target="_blank" rel="noopener">
-          GitHub <span class="btn-arrow">↗</span>
-        </a>
-        <a href="https://vanic.org" class="btn btn-secondary" target="_blank" rel="noopener">
-          Vanic <span class="btn-arrow">↗</span>
-        </a>
-        <a href="https://linkedin.com/in/ikirtivardhan" class="btn btn-secondary" target="_blank" rel="noopener">
-          LinkedIn <span class="btn-arrow">↗</span>
-        </a>
-        <a href="mailto:ikirtivardhan@gmail.com" class="btn btn-secondary">
-          Email
-        </a>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
+ 
+  <!-- ===================================================================== -->
     <!-- RESEARCH SECTION                                                      -->
     <!-- ===================================================================== -->
     <section id="research" aria-labelledby="research-heading" class="scroll-mt-24 space-y-6">
