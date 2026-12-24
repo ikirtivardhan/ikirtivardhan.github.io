@@ -104,7 +104,7 @@ export const editorialBody = `
 
           <!-- Dark Mode: White artwork -->
           <img
-            src="/portrait-dark.png"
+            src="/portrait2.png"
             alt="Kirtivardhan Singh"
             width="128"
             height="128"
